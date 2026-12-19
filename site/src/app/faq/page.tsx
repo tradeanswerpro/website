@@ -37,9 +37,9 @@ export default function FaqPage() {
           <div className="flex-[1_1_260px]">
             <div className="lg:sticky lg:top-24">
               <div className="eyebrow text-cta">Product, setup and pricing</div>
-              <p className="mt-3.5 text-[15px] leading-relaxed text-muted">The 15 questions contractors ask most.</p>
+              <p className="mt-3.5 text-[15px] leading-relaxed text-muted">What contractors ask before they forward a phone line.</p>
               <Link href="/live-demo" className="btn-light mt-5">
-                HEAR A SAMPLE CALL
+                WATCH A SAMPLE CALL
               </Link>
             </div>
           </div>

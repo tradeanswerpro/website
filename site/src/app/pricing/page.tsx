@@ -106,7 +106,7 @@ export default function Pricing() {
               key={t.name}
               className={`relative flex flex-col rounded-[14px] bg-white ${t.hi ? "border-2 border-cta p-[31px] shadow-[0_30px_60px_-40px_rgba(43,102,224,0.55)]" : "border border-line p-8 shadow-[0_30px_60px_-44px_rgba(17,24,39,0.5)]"}`}
             >
-              {t.hi && <span className="absolute -top-[13px] left-[31px] rounded bg-cta px-2 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white">MOST CHOSEN</span>}
+              {t.hi && <span className="absolute -top-[13px] left-[31px] rounded bg-cta px-2 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white">RECOMMENDED</span>}
               <div className="text-xl font-extrabold">{t.name}</div>
               <div className="mt-1 text-sm text-muted">{t.who}</div>
               <div className="mt-6">

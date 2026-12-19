@@ -157,7 +157,7 @@ export const INDUSTRIES = {
       "route": "Summary texted to the on-call plumber → warm transfer → backup → owner, with the after-hours rate confirmed first."
     },
     "eyebrow": "AI receptionist for plumbers",
-    "h1": "Every unanswered plumbing call is another job someone else gets.",
+    "h1": "A burst pipe won’t wait for your callback.",
     "sub": "Burst pipes, backed-up drains and dead water heaters don’t wait for business hours. Jobline answers instantly, gives your approved shutoff guidance, pages your on-call plumber for true emergencies and books everything else.",
     "hero": {
       "when": "TUE 2:07 AM",
@@ -291,7 +291,7 @@ export const INDUSTRIES = {
       "route": "On-call electrician paged with the hazard summary → warm transfer → backup chain. Non-hazard calls are booked as service visits."
     },
     "eyebrow": "AI answering service for electricians",
-    "h1": "Never let another electrical service request disappear.",
+    "h1": "Panel and EV charger leads shouldn’t go to voicemail.",
     "sub": "Electrical calls range from a dead outlet to a burning smell. Jobline screens every call for safety first, routes hazards to your on-call electrician, and books panel upgrades, EV chargers and service calls as the right appointment type.",
     "hero": {
       "when": "THU 6:48 PM",
@@ -425,7 +425,7 @@ export const INDUSTRIES = {
       "route": "Tarp crew paged for active leaks. Everything else is booked into inspection slots by zone, with insurance details added to the file."
     },
     "eyebrow": "Automated lead follow-up for roofing companies",
-    "h1": "Capture every roofing lead, even when you’re on the job.",
+    "h1": "Book the storm calls while your crews are on the roof.",
     "sub": "Roofing leads are worth thousands, and homeowners call three companies. Jobline answers while your crews are on a roof, books inspections, follows up by SMS and absorbs the call surge after every storm.",
     "hero": {
       "when": "MON 7:15 AM",
@@ -559,7 +559,7 @@ export const INDUSTRIES = {
       "route": "Earliest same-day slot first. A door stuck open after hours goes to the on-call tech."
     },
     "eyebrow": "AI call answering for garage door companies",
-    "h1": "Turn emergency garage door calls into booked appointments.",
+    "h1": "When a spring snaps, the first company to answer gets the job.",
     "sub": "A stuck door or snapped spring is urgent — and customers book whoever answers first. Jobline answers on the first ring, gives your safety guidance and fills same-day slots before the caller dials the next company.",
     "hero": {
       "when": "WED 6:31 AM",
@@ -693,7 +693,7 @@ export const INDUSTRIES = {
       "route": "Priority same-day slot, then your recurring plan is offered once the visit is booked."
     },
     "eyebrow": "AI receptionist for pest control companies",
-    "h1": "Capture every pest inquiry before customers call someone else.",
+    "h1": "Turn one-time pest calls into recurring plans.",
     "sub": "Pest calls are emotional and urgent — and every one is a chance at a recurring plan. Jobline answers instantly, identifies the pest, notes kids and pets, books the inspection and flags callers for your quarterly program.",
     "hero": {
       "when": "MON 7:58 AM",
@@ -808,7 +808,7 @@ export const INDUSTRIES = {
     "name": "Landscaping",
     "short": "LANDSCAPING",
     "lower": "landscaping",
-    "heroCta": "WATCH IT HANDLE A QUOTE REQUEST",
+    "heroCta": "WATCH IT HANDLE A QUOTE CALL",
     "ticket": "Weekly maintenance runs about $200 a month; design-build projects can reach $20,000.",
     "play": {
       "triggers": [
@@ -825,7 +825,7 @@ export const INDUSTRIES = {
       "route": "Crew lead texted with photos requested from the customer, then the next priority slot is booked."
     },
     "eyebrow": "AI answering service for landscapers",
-    "h1": "Keep your schedule full while your crews are in the field.",
+    "h1": "Win the spring quotes while your crews are mowing.",
     "sub": "In spring the phone rings all day while you’re running crews. Jobline answers every quote request, qualifies property size and services, books estimate walks and follows up so seasonal leads become year-round contracts.",
     "hero": {
       "when": "THU 12:40 PM",
@@ -959,7 +959,7 @@ export const INDUSTRIES = {
       "route": "Crew lead paged by call and text → backup chain until someone confirms → caller promised a callback within 15 minutes."
     },
     "eyebrow": "24/7 answering for restoration companies",
-    "h1": "When water damage happens, every unanswered call matters.",
+    "h1": "At 3 AM, the first company to answer gets the loss.",
     "sub": "Water, fire and mold losses happen at 3 AM, and the first company to answer usually gets the job. Jobline answers instantly, captures loss and insurance details, and pages your on-call crew lead within minutes.",
     "hero": {
       "when": "SUN 3:22 AM",

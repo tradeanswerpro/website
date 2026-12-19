@@ -18,7 +18,7 @@ export const FAQ_GENERAL = [
   },
   {
     "q": "Can I keep my existing phone number?",
-    "a": "Yes. Most contractors keep their number and forward unanswered, busy or after-hours calls to Jobline. You can also send every call to the AI first and have it transfer to the office. Porting your number to us is optional."
+    "a": "Yes. You keep your number and forward unanswered, busy or after-hours calls to Jobline. You can also send every call to the AI first and have it transfer to the office. Porting your number to us is optional."
   },
   {
     "q": "Does it work after hours?",
@@ -26,7 +26,7 @@ export const FAQ_GENERAL = [
   },
   {
     "q": "Can it handle multiple calls simultaneously?",
-    "a": "Yes. There is no hold queue. During a heat wave or after a storm, every caller is answered at once, which is when contractors usually lose the most jobs to voicemail."
+    "a": "Yes. There is no hold queue. During a heat wave or after a storm, every caller is answered at once, which is exactly when calls usually go to voicemail."
   },
   {
     "q": "Can it speak Spanish?",
@@ -58,6 +58,6 @@ export const FAQ_GENERAL = [
   },
   {
     "q": "Do I need to replace my current receptionist?",
-    "a": "No. Most customers keep their office staff and use Jobline for overflow, lunch breaks, after-hours and peak days. Your team spends less time on repetitive calls and more on customers already in the pipeline."
+    "a": "No. Jobline is designed to work alongside your office staff, covering overflow, lunch breaks, after-hours and peak days. Your team spends less time on repetitive calls and more on customers already in the pipeline."
   }
 ] as const;

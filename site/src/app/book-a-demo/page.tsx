@@ -3,13 +3,13 @@ import { BookDemoForm } from "@/components/BookDemoForm";
 import { SITE } from "@/lib/site";
 
 export const metadata = {
-  title: "Book a Demo — Hear Jobline Answer Your Calls",
-  description: "Book a free 20-minute demo. Hear the AI configured for your trade, review your missed-call revenue, and map out a 30-day Recovered Revenue Pilot.",
+  title: "Book a Demo — See How Jobline Handles Your Calls",
+  description: "Book a free 20-minute demo. See the AI configured for your trade, review your missed-call revenue, and map out a 30-day Recovered Revenue Pilot.",
   alternates: { canonical: "/book-a-demo" },
 };
 
 const POINTS: [string, string][] = [
-  ["Hear the AI on your calls.", "We configure a sample line for your trade and services before the call."],
+  ["See it handle your calls.", "We walk through call scenarios built around your trade, services and emergency rules."],
   ["Size the opportunity.", "We walk through your call log and job values together."],
   ["Plan your pilot.", "Agree a booking target and see exactly what setup involves."],
 ];
@@ -22,7 +22,7 @@ export default function BookDemo() {
         <div className="wrap relative flex flex-wrap items-start gap-14">
           <div className="flex-[1_1_400px] pt-3">
             <div className="eyebrow text-accent-2">Book a demo</div>
-            <h1 className="mt-4 text-[clamp(36px,4.2vw,54px)] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance">See what your missed calls are worth — and hear them answered.</h1>
+            <h1 className="mt-4 text-[clamp(36px,4.2vw,54px)] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance">See what your missed calls are worth — and how to win them back.</h1>
             <p className="mt-5 text-lg leading-relaxed text-mist">
               20 minutes with a specialist who knows the trades. No pressure, no 60-slide deck. Prefer to talk now? Call{" "}
               <a href={`tel:${SITE.salesTel}`} className="text-accent-2">

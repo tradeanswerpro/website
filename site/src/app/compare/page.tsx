@@ -68,8 +68,7 @@ export default function Compare() {
             </table>
           </div>
           <p className="mt-3.5 text-[13px] leading-relaxed text-muted">
-            General categories based on public competitor websites reviewed in December 2026; individual providers vary. When publishing a page about a specific company, use only claims verified from
-            that company&apos;s current public materials, cite the source and date, and review with counsel.
+            General categories based on public provider websites reviewed in December 2026. Individual providers vary — check each provider&apos;s current terms before you decide.
           </p>
         </div>
       </section>

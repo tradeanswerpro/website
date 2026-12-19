@@ -10,13 +10,13 @@ export const metadata = {
 
 const CARDS: [string, string, string, string, string, string][] = [
   ["hvac", "HVAC", "Your next AC repair customer shouldn't reach voicemail.", "No cool, no heat, tune-ups", "Gas smell, no heat + vulnerable occupant", "System replacements"],
-  ["plumbing", "Plumbing", "Every unanswered plumbing call is another job someone else gets.", "Clogs, leaks, water heaters", "Active leaks, sewage backups", "Repipes, water heater swaps"],
-  ["electrical", "Electrical", "Never let another electrical service request disappear.", "Tripping breakers, dead outlets", "Burning smell, sparking, power loss", "Panels, EV chargers, generators"],
-  ["roofing", "Roofing", "Capture every roofing lead, even when you're on the job.", "Inspections, leaks, estimates", "Active leaks needing a tarp", "Storm claims, full replacements"],
-  ["garage-doors", "Garage doors", "Turn emergency garage door calls into booked appointments.", "Broken springs, off-track doors", "Car trapped, door stuck open", "New doors and openers"],
-  ["pest-control", "Pest control", "Capture every pest inquiry before customers call someone else.", "Rodents, ants, wasps", "Stinging insects near entries", "Recurring plans, termites"],
-  ["landscaping", "Landscaping", "Keep your schedule full while your crews are in the field.", "Mowing quotes, cleanups", "Broken irrigation, storm debris", "Maintenance contracts, hardscape"],
-  ["restoration", "Restoration", "When water damage happens, every unanswered call matters.", "Water, fire, mold losses", "Every active loss, any hour", "Mitigation + reconstruction"],
+  ["plumbing", "Plumbing", "A burst pipe won't wait for your callback.", "Clogs, leaks, water heaters", "Active leaks, sewage backups", "Repipes, water heater swaps"],
+  ["electrical", "Electrical", "Panel and EV charger leads shouldn't go to voicemail.", "Tripping breakers, dead outlets", "Burning smell, sparking, power loss", "Panels, EV chargers, generators"],
+  ["roofing", "Roofing", "Book the storm calls while your crews are on the roof.", "Inspections, leaks, estimates", "Active leaks needing a tarp", "Storm claims, full replacements"],
+  ["garage-doors", "Garage doors", "When a spring snaps, the first company to answer gets the job.", "Broken springs, off-track doors", "Car trapped, door stuck open", "New doors and openers"],
+  ["pest-control", "Pest control", "Turn one-time pest calls into recurring plans.", "Rodents, ants, wasps", "Stinging insects near entries", "Recurring plans, termites"],
+  ["landscaping", "Landscaping", "Win the spring quotes while your crews are mowing.", "Mowing quotes, cleanups", "Broken irrigation, storm debris", "Maintenance contracts, hardscape"],
+  ["restoration", "Restoration", "At 3 AM, the first company to answer gets the loss.", "Water, fire, mold losses", "Every active loss, any hour", "Mitigation + reconstruction"],
 ];
 
 const RULES: [string, string][] = [

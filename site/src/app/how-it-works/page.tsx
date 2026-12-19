@@ -24,7 +24,7 @@ const FALLBACK: [string, string][] = [
 
 const SETUPS: [string, string, string, boolean][] = [
   ["Overflow only", "Your office answers first. Unanswered or busy calls forward to Jobline after a set number of rings.", "BEST FOR: STAFFED OFFICES", false],
-  ["Overflow + after hours", "Overflow during the day, every call after hours, on weekends and holidays. The most common setup.", "MOST COMMON", true],
+  ["Overflow + after hours", "Overflow during the day, every call after hours, on weekends and holidays. Where most shops should start.", "RECOMMENDED", true],
   ["AI first", "Jobline answers every call, books routine work and transfers anything that needs a person to your team.", "BEST FOR: OWNER-OPERATORS", false],
 ];
 

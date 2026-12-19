@@ -26,8 +26,8 @@ export default function LiveDemo() {
         <div className="wrap">
           <div className="mb-12 max-w-[760px]">
             <div className="eyebrow text-accent-2">Live AI demo</div>
-            <h1 className="h1 mt-4">Don&apos;t take our word for it. Watch a real call flow.</h1>
-            <p className="mt-5 text-[19px] leading-relaxed text-mist">Eight real-world contractor calls. Watch each one get answered, qualified, booked — or handed to a human when it should be.</p>
+            <h1 className="h1 mt-4">Don&apos;t take our word for it. Follow a call from ring to booking.</h1>
+            <p className="mt-5 text-[19px] leading-relaxed text-mist">Eight common contractor calls. Watch each one get answered, qualified, booked — or handed to a human when it should be.</p>
           </div>
           <DemoSim only={ALL} />
         </div>
@@ -50,12 +50,11 @@ export default function LiveDemo() {
             <div className="flex-[1_1_520px]">
               <div className="text-lg font-extrabold text-[#7A3E00]">About this demo</div>
               <p className="mt-2 text-[15px] leading-relaxed text-[#7A3E00]">
-                These are scripted simulations of real call flows, not live AI calls. The demo phone number is a placeholder until a voice line is connected. On a demo call we&apos;ll set up a live
-                line configured for your business so you can call it yourself.
+                These are scripted walk-throughs of real call flows, not recordings of live AI calls. On your demo, we&apos;ll run the scenarios that matter to your shop and answer every question about how your calls would be handled.
               </p>
             </div>
             <Link href="/book-a-demo" className="btn-primary">
-              TRY THE AI RECEPTIONIST LIVE
+              BOOK A LIVE WALKTHROUGH
             </Link>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Phone } from "lucide-react";
+import { Check, PlayCircle } from "lucide-react";
 import { HeroConsole } from "@/components/HeroConsole";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { DemoSim } from "@/components/DemoSim";
@@ -19,20 +19,20 @@ export const metadata = {
 const INTEGRATIONS = ["ServiceTitan", "Jobber", "Housecall Pro", "FieldRoutes", "PestPac", "Google Calendar"];
 
 const BEFORE = [
-  "Calls go unanswered while technicians are working.",
-  "After-hours customers reach voicemail.",
-  "Leads call competitors instead.",
-  "Office staff can't handle every inquiry.",
-  "Follow-up gets forgotten.",
-  "Revenue opportunities disappear.",
+  "Calls ring out while techs are on jobs.",
+  "After-hours callers hit voicemail and hang up.",
+  "Homeowners dial the next company on Google.",
+  "The office can't answer two lines at once.",
+  "Estimates go cold without a follow-up.",
+  "Nobody knows how many jobs were lost.",
 ];
 const AFTER = [
-  "Every call receives an immediate response.",
-  "Customers get help around the clock.",
-  "Qualified leads are booked.",
-  "Urgent calls reach the right person.",
-  "Every opportunity is tracked.",
-  "Your team has fewer repetitive tasks.",
+  "Every call is answered on the first ring.",
+  "Night and weekend callers get booked, not voicemail.",
+  "Routine jobs land in your schedule with notes.",
+  "Emergencies go straight to your on-call tech.",
+  "Hang-ups get an instant text-back.",
+  "Every call is recorded and counted.",
 ];
 
 const TRADE_CARDS: [string, string, string, string][] = [
@@ -95,11 +95,11 @@ export default function Home() {
               Every missed call is a job your competitor just booked.
             </h1>
             <p className="mt-6 max-w-[560px] text-[clamp(17px,1.5vw,19px)] leading-relaxed text-mist">
-              Turn missed calls, after-hours inquiries, and unanswered leads into booked jobs. Our AI answers, qualifies, and schedules customers 24/7 — while your team stays focused on the work.
+              Jobline answers the calls your team can’t — on a roof, after hours, mid-rush — asks the right questions for your trade and books the job into your schedule. 24/7, in English and Spanish.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#demo" className="btn-primary">
-                <Phone size={16} aria-hidden="true" />
+                <PlayCircle size={16} aria-hidden="true" />
                 WATCH IT HANDLE A CALL
               </a>
               <a href="#roi" className="btn-ghost">
@@ -108,7 +108,7 @@ export default function Home() {
             </div>
             <p className="mt-[22px] flex items-start gap-2 text-[13px] text-[#8693A8]">
               <Check size={14} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent-2" aria-hidden="true" />
-              Built for home-service businesses. Works alongside your existing operation. Answers in English and Spanish.
+              Keep your number. Your rules decide what the AI handles. No long-term contract during the pilot.
             </p>
           </div>
           <HeroConsole />
@@ -118,8 +118,8 @@ export default function Home() {
       <section className="border-b border-line bg-white py-8">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <div>
-            <div className="eyebrow text-text">Built for the people who keep homes running.</div>
-            <div className="mt-1.5 text-xs text-muted">Designed to connect with the tools contractors already run on · English &amp; Spanish · integration status: planned</div>
+            <div className="eyebrow text-text">Designed to plug into the software you already run</div>
+            <div className="mt-1.5 text-xs text-muted">Integrations are planned — we confirm yours before you sign</div>
           </div>
           <div className="flex flex-wrap items-center gap-x-9 gap-y-3 text-[17px] font-bold tracking-[-0.01em] text-muted">
             {INTEGRATIONS.map((n) => (
@@ -206,11 +206,11 @@ export default function Home() {
             <SectionHead
               dark
               eyebrow="See the AI work"
-              title="Don't take our word for it. Watch a real call flow."
-              sub="Pick a real-world scenario and watch exactly how the call is answered, qualified, booked — or escalated to a human."
+              title="Don't take our word for it. Follow a call from ring to booking."
+              sub="Pick a common contractor call and follow it from the first ring to a booked job — or a hand-off to your on-call tech."
             />
             <Link href="/live-demo" className="btn-ghost">
-              TRY THE AI RECEPTIONIST →
+              SEE ALL 8 SCENARIOS →
             </Link>
           </div>
           <DemoSim />
@@ -389,7 +389,7 @@ export default function Home() {
               </ul>
             </div>
             <div className="relative rounded-xl border-2 border-cta p-[27px]">
-              <span className="absolute -top-3 left-[27px] rounded bg-cta px-2 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white">MOST CHOSEN</span>
+              <span className="absolute -top-3 left-[27px] rounded bg-cta px-2 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-white">RECOMMENDED</span>
               <div className="font-bold">Pro</div>
               <div className="mt-1 text-sm text-muted">For growing teams</div>
               <div className="mt-5">
