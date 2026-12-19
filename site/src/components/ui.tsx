@@ -88,19 +88,27 @@ export function SampleNotice({ children }: { children: React.ReactNode }) {
   return <div className="rounded-lg border border-[#F8D9A0] bg-[#FFF6E5] px-4 py-3 text-sm leading-relaxed text-[#7A3E00]">{children}</div>;
 }
 
-export function PlaceholderMetrics() {
+export function ScenarioCard({ tag, title, challenge, solution }: { tag: string; title: string; challenge: string; solution: string }) {
   return (
-    <div className="grid grid-cols-3 gap-2 border-y border-line py-3.5">
-      {[
-        ["[000]", "Calls handled"],
-        ["[00]", "Jobs booked"],
-        ["[$00k]", "Revenue recovered"],
-      ].map(([v, l]) => (
-        <div key={l}>
-          <div className="text-xl font-extrabold">{v}</div>
-          <div className="text-xs text-muted">{l}</div>
+    <article className="card flex flex-col gap-4 rounded-[14px] p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="eyebrow text-cta">{tag}</span>
+        <span className="rounded bg-paper px-2 py-1 font-mono text-[11px] font-semibold text-muted">TYPICAL SCENARIO</span>
+      </div>
+      <h3 className="text-[21px] leading-snug font-extrabold tracking-[-0.02em]">{title}</h3>
+      <div className="grid gap-4 text-[15px] leading-relaxed text-muted sm:grid-cols-2">
+        <div>
+          <div className="mb-1 font-bold text-text">The problem</div>
+          {challenge}
         </div>
-      ))}
-    </div>
+        <div>
+          <div className="mb-1 font-bold text-text">How Jobline handles it</div>
+          {solution}
+        </div>
+      </div>
+      <div className="mt-auto border-t border-line pt-3.5 text-[13px] text-muted">
+        <span className="font-semibold text-text">Measured in your pilot:</span> calls answered · jobs booked · revenue recovered
+      </div>
+    </article>
   );
 }

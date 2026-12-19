@@ -2,7 +2,7 @@ import Link from "next/link";
 import { DemoSim } from "@/components/DemoSim";
 
 export const metadata = {
-  title: "Live AI Demo — Hear the AI Receptionist Handle Contractor Calls",
+  title: "Live AI Demo — Watch the AI Receptionist Handle Contractor Calls",
   description: "Try a simulated demo of Jobline's AI receptionist across HVAC, plumbing, electrical, roofing, garage door, pest, landscaping and restoration calls.",
   alternates: { canonical: "/live-demo" },
 };
@@ -26,7 +26,7 @@ export default function LiveDemo() {
         <div className="wrap">
           <div className="mb-12 max-w-[760px]">
             <div className="eyebrow text-accent-2">Live AI demo</div>
-            <h1 className="h1 mt-4">Don&apos;t take our word for it. Hear it for yourself.</h1>
+            <h1 className="h1 mt-4">Don&apos;t take our word for it. Watch a real call flow.</h1>
             <p className="mt-5 text-[19px] leading-relaxed text-mist">Eight real-world contractor calls. Watch each one get answered, qualified, booked — or handed to a human when it should be.</p>
           </div>
           <DemoSim only={ALL} />

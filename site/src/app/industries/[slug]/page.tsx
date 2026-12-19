@@ -6,7 +6,7 @@ import { TRADE_NAV, tradeHref, type TradeKey } from "@/lib/site";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { DemoSim } from "@/components/DemoSim";
 import { Faq } from "@/components/Faq";
-import { PlaceholderMetrics } from "@/components/ui";
+import { ScenarioCard } from "@/components/ui";
 
 const META: Record<TradeKey, [string, string]> = {
   hvac: ["AI Answering Service for HVAC Contractors", "Jobline answers HVAC calls 24/7, triages no-heat and no-cool emergencies, and books repairs, tune-ups and replacement estimates."],
@@ -183,7 +183,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section id="demo" className="scroll-mt-20 bg-ink py-[104px] text-white">
         <div className="wrap">
           <div className="eyebrow text-accent-2">Try these {d.short} prompts</div>
-          <h2 className="mt-3.5 max-w-[760px] text-[clamp(30px,3.4vw,44px)] leading-[1.1] font-extrabold tracking-[-0.03em]">Hear how it handles your callers.</h2>
+          <h2 className="mt-3.5 max-w-[760px] text-[clamp(30px,3.4vw,44px)] leading-[1.1] font-extrabold tracking-[-0.03em]">See how it handles your callers.</h2>
           <div className="mt-6 mb-10 flex flex-wrap gap-2">
             {d.prompts.map((p) => (
               <span key={p} className="rounded-md border border-white/15 px-3 py-2 text-sm text-[#D0D7E2]">
@@ -228,21 +228,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               Integration details →
             </Link>
           </div>
-          <article className="card flex flex-[1.3_1_460px] flex-col gap-3.5 p-8">
-            <div className="flex flex-wrap justify-between gap-3">
-              <span className="eyebrow text-cta">Case study · {d.cs.size}</span>
-              <span className="rounded bg-[#FFF6E5] px-2 py-1 font-mono text-[11px] font-semibold text-[#B54708]">SAMPLE LAYOUT</span>
-            </div>
-            <div className="text-xl font-bold">[{d.name} customer company name]</div>
-            <p className="text-[15px] leading-relaxed text-muted">
-              <strong className="text-text">Challenge:</strong> {d.cs.ch}
-            </p>
-            <p className="text-[15px] leading-relaxed text-muted">
-              <strong className="text-text">Solution:</strong> {d.cs.so}
-            </p>
-            <PlaceholderMetrics />
-            <blockquote className="rounded-lg border border-dashed border-[#CFD7E3] p-3.5 text-sm text-muted">[Approved customer testimonial — name, title, company. Added once the customer signs off.]</blockquote>
-          </article>
+          <div className="flex-[1.3_1_460px]">
+            <ScenarioCard tag={`${d.name} · ${d.cs.size}`} title={`What this looks like for a ${d.lower} shop`} challenge={d.cs.ch} solution={d.cs.so} />
+          </div>
         </div>
       </section>
 

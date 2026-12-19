@@ -48,8 +48,11 @@ export function Footer() {
               <div>
                 Sales: <a href={`tel:${SITE.salesTel}`} className="text-[#C3CCDA]">{SITE.salesPhone}</a>
               </div>
-              <div>Email: {SITE.email}</div>
-              <div>[Street address, City, State ZIP]</div>
+              {SITE.email && (
+                <div>
+                  Email: <a href={`mailto:${SITE.email}`} className="text-[#C3CCDA]">{SITE.email}</a>
+                </div>
+              )}
             </div>
           </div>
           <div className="grid flex-[3_1_560px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-8">
@@ -70,7 +73,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-[#141C2E] pt-6 text-[13px] text-[#8693A8]">
-          <span>© {new Date().getFullYear()} Jobline (working name). All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Jobline. All rights reserved.</span>
           <div className="flex gap-6">
             <Link href="/legal#privacy" className="text-[#8693A8]">
               Privacy Policy

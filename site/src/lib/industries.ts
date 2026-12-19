@@ -4,7 +4,7 @@ export const INDUSTRIES = {
     "name": "HVAC",
     "short": "HVAC",
     "lower": "HVAC",
-    "heroCta": "HEAR IT HANDLE A NO-COOL CALL",
+    "heroCta": "WATCH IT HANDLE A NO-COOL CALL",
     "ticket": "System replacements typically run $6,000–$15,000.",
     "play": {
       "triggers": [
@@ -138,7 +138,7 @@ export const INDUSTRIES = {
     "name": "Plumbing",
     "short": "PLUMBING",
     "lower": "plumbing",
-    "heroCta": "HEAR IT HANDLE A BURST-PIPE CALL",
+    "heroCta": "WATCH IT HANDLE A BURST-PIPE CALL",
     "ticket": "A $400 leak repair can become a $4,000 repipe.",
     "play": {
       "triggers": [
@@ -272,7 +272,7 @@ export const INDUSTRIES = {
     "name": "Electrical",
     "short": "ELECTRICAL",
     "lower": "electrical",
-    "heroCta": "HEAR IT HANDLE A BREAKER CALL",
+    "heroCta": "WATCH IT HANDLE A BREAKER CALL",
     "ticket": "Panel upgrades and EV chargers run $2,500–$15,000.",
     "play": {
       "triggers": [
@@ -406,7 +406,7 @@ export const INDUSTRIES = {
     "name": "Roofing",
     "short": "ROOFING",
     "lower": "roofing",
-    "heroCta": "HEAR IT HANDLE A STORM-DAMAGE CALL",
+    "heroCta": "WATCH IT HANDLE A STORM-DAMAGE CALL",
     "ticket": "Full replacements commonly run $12,000–$30,000.",
     "play": {
       "triggers": [
@@ -540,7 +540,7 @@ export const INDUSTRIES = {
     "name": "Garage Doors",
     "short": "GARAGE DOOR",
     "lower": "garage door",
-    "heroCta": "HEAR IT HANDLE A BROKEN-SPRING CALL",
+    "heroCta": "WATCH IT HANDLE A BROKEN-SPRING CALL",
     "ticket": "Most repairs land at $250–$1,500 and close same day.",
     "play": {
       "triggers": [
@@ -674,7 +674,7 @@ export const INDUSTRIES = {
     "name": "Pest Control",
     "short": "PEST CONTROL",
     "lower": "pest control",
-    "heroCta": "HEAR IT HANDLE A PEST CALL",
+    "heroCta": "WATCH IT HANDLE A PEST CALL",
     "ticket": "Recurring plans are worth $500–$3,000 a year per home.",
     "play": {
       "triggers": [
@@ -808,7 +808,7 @@ export const INDUSTRIES = {
     "name": "Landscaping",
     "short": "LANDSCAPING",
     "lower": "landscaping",
-    "heroCta": "HEAR IT HANDLE A QUOTE REQUEST",
+    "heroCta": "WATCH IT HANDLE A QUOTE REQUEST",
     "ticket": "Weekly maintenance runs about $200 a month; design-build projects can reach $20,000.",
     "play": {
       "triggers": [
@@ -940,7 +940,7 @@ export const INDUSTRIES = {
     "name": "Restoration",
     "short": "RESTORATION",
     "lower": "restoration",
-    "heroCta": "HEAR IT HANDLE A WATER-DAMAGE CALL",
+    "heroCta": "WATCH IT HANDLE A WATER-DAMAGE CALL",
     "ticket": "Mitigation and rebuild projects run $5,000–$50,000, often insurance-funded.",
     "play": {
       "triggers": [

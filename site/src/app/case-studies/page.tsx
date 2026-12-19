@@ -1,9 +1,9 @@
 import { CaseGrid } from "@/components/CaseGrid";
-import { CtaBand, PageHero, SampleNotice } from "@/components/ui";
+import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata = {
-  title: "Case Studies — Recovered Revenue for Home-Service Contractors",
-  description: "How contractors use Jobline to answer every call, book more jobs and measure recovered revenue. Sample case study formats and our measurement methodology.",
+  title: "Case Studies — How Contractors Recover Missed Calls",
+  description: "How contractors use Jobline to answer every call, book more jobs and measure recovered revenue. Typical scenarios by trade and exactly how recovered revenue is measured.",
   alternates: { canonical: "/case-studies" },
 };
 
@@ -19,15 +19,11 @@ export default function CaseStudies() {
     <>
       <PageHero
         eyebrow="Case studies"
-        title="Real calls. Real jobs. Measurable results."
-        sub="Every result we publish is backed by call recordings and booking records the customer has approved. Until those are in, we show you the format — not made-up numbers."
+        title="What a recovered call looks like in your trade."
+        sub="We publish customer results only with call recordings, booking records and the customer's sign-off. Until then, here are the situations Jobline is built for, and exactly how we'll measure yours."
       />
       <section className="pt-[72px] pb-24">
         <div className="wrap">
-          <SampleNotice>
-            <strong>Sample content.</strong> The cards below show how verified customer results will be presented. Company names, figures and testimonials are placeholders to be replaced with approved
-            customer evidence.
-          </SampleNotice>
           <CaseGrid />
         </div>
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SCENARIOS } from "@/lib/demo";
 import { SITE } from "@/lib/site";
@@ -86,26 +87,40 @@ export function DemoSim({ scenario, only }: { scenario?: Key; only?: readonly Ke
     <div className="flex flex-wrap gap-5 text-white">
       <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
         <div className="rounded-xl border border-white/10 bg-ink-2 p-6">
-          <div className="inline-flex rounded border border-warn/35 bg-warn/15 px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-warn">
-            SIMULATED DEMO · LINE NOT YET CONNECTED
-          </div>
-          <div className="mt-[18px] text-[13px] text-[#9AA6B8]">Demo line</div>
-          <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-[clamp(24px,2.6vw,30px)] font-bold">{SITE.demoPhone}</span>
-            <button type="button" onClick={copy} aria-live="polite" className="min-h-11 rounded-lg border border-white/20 bg-white/5 px-3.5 text-[13px] font-semibold">
-              {copied ?? "Copy number"}
-            </button>
-          </div>
-          <p className="mt-3 text-[13px] leading-normal text-[#9AA6B8]">
-            Placeholder number. When your voice line is connected, callers will reach the live AI here. Until then, the scenarios below are scripted simulations of real call flows.
-          </p>
-          <div className="mt-4 border-t border-white/10 pt-4">
-            <div className="font-mono text-[11px] font-semibold tracking-[0.1em] text-accent-2">THE TWO-CALL TEST</div>
-            <ol className="mt-2.5 list-decimal pl-[18px] text-[13px] leading-relaxed text-[#C3CCDA]">
-              <li>Call and ask to book a job in your trade.</li>
-              <li>Call back from the same phone. It should recognize you and your appointment.</li>
-            </ol>
-          </div>
+          {SITE.demoLineLive ? (
+            <>
+              <div className="inline-flex items-center gap-2 rounded border border-ok/35 bg-ok/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-ok">
+                <span className="h-1.5 w-1.5 animate-blink rounded-full bg-ok" aria-hidden="true" /> LIVE DEMO LINE · 24/7
+              </div>
+              <div className="mt-[18px] text-[13px] text-[#9AA6B8]">Call the AI receptionist now</div>
+              <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                <a href={`tel:${SITE.demoTel}`} className="font-mono text-[clamp(24px,2.6vw,30px)] font-bold text-white no-underline hover:text-accent-2">
+                  {SITE.demoPhone}
+                </a>
+                <button type="button" onClick={copy} aria-live="polite" className="min-h-11 rounded-lg border border-white/20 bg-white/5 px-3.5 text-[13px] font-semibold hover:border-accent-2">
+                  {copied ?? "Copy number"}
+                </button>
+              </div>
+              <div className="mt-4 border-t border-white/10 pt-4">
+                <div className="font-mono text-[11px] font-semibold tracking-[0.1em] text-accent-2">THE TWO-CALL TEST</div>
+                <ol className="mt-2.5 list-decimal pl-[18px] text-[13px] leading-relaxed text-[#C3CCDA]">
+                  <li>Call and ask to book a job in your trade.</li>
+                  <li>Call back from the same phone. It should recognize you and your appointment.</li>
+                </ol>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="inline-flex rounded border border-warn/35 bg-warn/15 px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-warn">SIMULATED CALLS</div>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#C3CCDA]">
+                These are scripted walk-throughs of real call flows: what the caller says, what the AI asks, and what lands in your system.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#C3CCDA]">Want to hear it on a scenario from your own shop? We&apos;ll run it live on your demo call.</p>
+              <Link href="/book-a-demo" className="btn-primary mt-5 self-start">
+                BOOK A LIVE WALKTHROUGH
+              </Link>
+            </>
+          )}
         </div>
         <div className="rounded-xl border border-white/10 bg-ink-2 p-5">
           <div className="mb-3 font-mono text-[11px] font-semibold tracking-[0.12em] text-accent-2">PICK A SCENARIO</div>

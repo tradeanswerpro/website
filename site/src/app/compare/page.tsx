@@ -12,7 +12,7 @@ const ROWS: string[][] = [
   ["Built for", "1–20 truck contractors", "Any business", "Any small business", "Multi-location and PE-backed operators", "Customers of that platform"],
   ["Published pricing", "Yes — tiers, allowances, overages", "Often quote-based", "Usually published", "Usually quote-only", "Varies by plan"],
   ["Pricing model", "Flat monthly + per-call overage", "Per minute or per call", "Per minute or per customer", "Custom contract", "Add-on or per call"],
-  ["Hear it before you buy", "Demo line + scenario demos", "Free trial common", "Sometimes", "Sales-led demo", "Sometimes"],
+  ["Try it before you buy", "Scenario demos + live walkthrough", "Free trial common", "Sometimes", "Sales-led demo", "Sometimes"],
   ["Trade emergency triage", "Per-trade playbook you approve", "Scripted by agents", "Generic", "Yes", "Varies"],
   ["Books into your schedule", "Calendar; FSM integrations planned", "Usually takes messages", "Varies; often calendar", "Yes", "Yes, natively"],
   ["Works with your current software", "Major platforms planned", "Not applicable", "Varies", "Major platforms", "Only its own"],

@@ -5,9 +5,13 @@ export const SITE = {
     "Missed-revenue recovery for home-service contractors. Jobline answers, qualifies and books your calls 24/7 — turning missed calls into booked jobs.",
   // Reserved fictional numbers (555-01xx). Replace before launch.
   demoPhone: "(512) 555-0142",
+  demoTel: "+15125550142",
+  // Set NEXT_PUBLIC_DEMO_LINE_LIVE=true once the demo number reaches the live AI.
+  demoLineLive: process.env.NEXT_PUBLIC_DEMO_LINE_LIVE === "true",
   salesPhone: "(512) 555-0148",
   salesTel: "+15125550148",
-  email: "hello@[yourdomain].com",
+  // Public contact email; shown in the footer only when set at build time.
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 };
 
 export type TradeKey =

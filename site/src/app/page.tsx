@@ -5,7 +5,8 @@ import { RoiCalculator } from "@/components/RoiCalculator";
 import { DemoSim } from "@/components/DemoSim";
 import { Dashboard } from "@/components/Dashboard";
 import { Faq } from "@/components/Faq";
-import { CtaBand, PlaceholderMetrics, SampleNotice, SectionHead } from "@/components/ui";
+import { FAQ_GENERAL } from "@/lib/faq";
+import { CtaBand, SectionHead } from "@/components/ui";
 import { tradeHref } from "@/lib/site";
 
 export const metadata = {
@@ -69,11 +70,6 @@ const OFFER: [string, string][] = [
   ["No long-term commitment", "During the pilot."],
 ];
 
-const CASES: [string, string, string][] = [
-  ["HVAC · 6 trucks", "Summer overflow and after-hours calls going to voicemail.", "24/7 answering with same-day booking and on-call routing."],
-  ["Plumbing · 3 trucks", "Owner answering emergency calls from job sites.", "Emergency triage with on-call paging and routine jobs booked automatically."],
-  ["Roofing · 4 crews", "Post-storm call spikes overwhelming the office.", "Unlimited simultaneous answering with inspection booking and SMS follow-up."],
-];
 
 export default function Home() {
   return (
@@ -104,7 +100,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#demo" className="btn-primary">
                 <Phone size={16} aria-hidden="true" />
-                HEAR IT ANSWER YOUR CALL
+                WATCH IT HANDLE A CALL
               </a>
               <a href="#roi" className="btn-ghost">
                 CALCULATE YOUR LOST REVENUE
@@ -209,8 +205,8 @@ export default function Home() {
           <div className="mb-11 flex flex-wrap items-end justify-between gap-6">
             <SectionHead
               dark
-              eyebrow="Hear the AI"
-              title="Don't take our word for it. Hear it for yourself."
+              eyebrow="See the AI work"
+              title="Don't take our word for it. Watch a real call flow."
               sub="Pick a real-world scenario and watch exactly how the call is answered, qualified, booked — or escalated to a human."
             />
             <Link href="/live-demo" className="btn-ghost">
@@ -317,8 +313,8 @@ export default function Home() {
       </section>
 
       <section className="border-y border-line bg-white py-[104px]">
-        <div className="wrap grid items-center gap-14 lg:grid-cols-2">
-          <div>
+        <div className="wrap">
+          <div className="max-w-[860px]">
             <SectionHead
               eyebrow="Integrations"
               title="Works with the systems you already use."
@@ -334,47 +330,6 @@ export default function Home() {
             <p className="mt-[18px] text-[13px] text-muted">
               We list an integration as live only once it&apos;s built and verified. <Link href="/integrations">See integration status →</Link>
             </p>
-          </div>
-          <ol className="flex flex-col">
-            {["Incoming call", "AI conversation", "Customer qualification", "Appointment booking", "CRM update", "Performance reporting"].map((s, i) => (
-              <li key={s}>
-                {i > 0 && <div aria-hidden="true" className="ml-[30px] h-4 w-px bg-[#B8CCF5]" />}
-                <div className={`flex items-center gap-4 rounded-[10px] border px-[18px] py-3.5 ${i === 3 ? "border-cta bg-[#EEF4FF]" : "border-line bg-paper"}`}>
-                  <span className="font-mono text-xs font-semibold text-cta">0{i + 1}</span>
-                  <span className="font-semibold">{s}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="py-28">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <SectionHead eyebrow="Proof" title="Real calls. Real jobs. Measurable results." />
-            <Link href="/case-studies" className="font-semibold no-underline">
-              All case studies →
-            </Link>
-          </div>
-          <div className="mt-5">
-            <SampleNotice>Sample layouts. These cards show the format real customer results will use. Figures are illustrative, not customer data.</SampleNotice>
-          </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {CASES.map(([tag, ch, so]) => (
-              <article key={tag} className="card flex flex-col gap-4 p-7">
-                <div className="flex justify-between">
-                  <span className="eyebrow text-cta">{tag}</span>
-                  <span className="font-mono text-[10px] font-semibold text-[#B54708]">SAMPLE</span>
-                </div>
-                <div className="text-xl font-bold tracking-[-0.01em]">[Customer company name]</div>
-                <p className="text-[15px] leading-normal text-muted">
-                  <strong className="text-text">Challenge:</strong> {ch} <strong className="text-text">Solution:</strong> {so}
-                </p>
-                <PlaceholderMetrics />
-                <blockquote className="rounded-lg border border-dashed border-[#CFD7E3] p-3.5 text-sm text-muted">[Approved customer testimonial goes here — name, title, company.]</blockquote>
-              </article>
-            ))}
           </div>
         </div>
       </section>
@@ -482,11 +437,11 @@ export default function Home() {
             <div className="eyebrow text-cta">FAQ</div>
             <h2 className="mt-3.5 text-[clamp(32px,3.6vw,42px)] leading-[1.1] font-extrabold tracking-[-0.03em]">Straight answers for skeptical owners.</h2>
             <p className="mt-4 leading-relaxed text-muted">
-              Still unsure? <Link href="/book-a-demo">Talk to a person</Link> or <Link href="/faq">read every answer</Link>.
+              Still unsure? <Link href="/book-a-demo">Talk to a person</Link> or <Link href="/faq">read all 15 answers</Link>.
             </p>
           </div>
           <div className="min-w-0 flex-[2_1_560px]">
-            <Faq />
+            <Faq items={FAQ_GENERAL.slice(0, 6)} />
           </div>
         </div>
       </section>

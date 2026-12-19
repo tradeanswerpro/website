@@ -12,11 +12,6 @@ const RULES: [string, string][] = [
   ["Humans stay in charge", "Your rules decide what the AI handles. Emergencies and judgment calls go to your people."],
   ["Built for the trades", "Designed for 1–20 truck shops — the owners who answer the phone from a ladder."],
 ];
-const TEAM: [string, string, string][] = [
-  ["Founder photo", "[Founder name]", "[Title · trade background]"],
-  ["Team member photo", "[Name]", "[Head of customer success]"],
-  ["Team member photo", "[Name]", "[Head of product]"],
-];
 
 export default function About() {
   return (
@@ -43,28 +38,6 @@ export default function About() {
                 <div className="font-mono text-xs font-semibold text-cta">0{i + 1}</div>
                 <div className="mt-3 text-[19px] font-extrabold">{t}</div>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="border-y border-line bg-white py-[104px]">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <div className="eyebrow text-cta">The team</div>
-              <h2 className="mt-3.5 text-[clamp(30px,3.4vw,44px)] leading-[1.1] font-extrabold tracking-[-0.03em]">The people behind your phone line.</h2>
-            </div>
-            <p className="max-w-[420px] text-[15px] leading-relaxed text-muted">Replace the placeholders with real team photos (in /public) and names before launch.</p>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {TEAM.map(([slot, n, r], i) => (
-              <div key={i} className="overflow-hidden rounded-xl border border-line">
-                <div className="flex aspect-[4/3] items-center justify-center bg-[#EEF2F8] text-sm text-muted">{slot}</div>
-                <div className="p-5">
-                  <div className="font-extrabold">{n}</div>
-                  <div className="mt-1 text-sm text-muted">{r}</div>
-                </div>
               </div>
             ))}
           </div>

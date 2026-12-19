@@ -165,7 +165,7 @@ export function Nav() {
 
       <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-white/10 bg-ink/95 px-3 py-2.5 lg:hidden">
         <Link href="/live-demo" className="flex min-h-12 flex-1 items-center justify-center rounded-lg border border-white/25 text-sm font-semibold text-white no-underline">
-          Hear the AI
+          See the AI demo
         </Link>
         <Link href="/book-a-demo" className="flex min-h-12 flex-1 items-center justify-center rounded-lg bg-cta text-sm font-semibold text-white no-underline">
           Book a Demo

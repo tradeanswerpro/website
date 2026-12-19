@@ -65,4 +65,5 @@ Without `LEAD_WEBHOOK_URL` the API returns 503 and the forms tell visitors to ca
 - **Integrations:** all are labelled "Planned". Update status only once each is built and verified.
 - **Case studies and dashboard:** all figures are sample/demo data. Replace with approved customer evidence.
 - **Pricing and promises:** tiers, allowances, overages, 48-hour setup, the example pilot target (10 booked jobs in 30 days), "no charge for calls the AI couldn't handle" and the human-backup add-on are proposed. Confirm each is operationally true.
+- **Contact email / team:** set `NEXT_PUBLIC_CONTACT_EMAIL` to show an email in the footer. The About page has no team section until real names and photos exist; case-study cards are labelled typical scenarios until approved customer results are available.
 - **Legal:** Privacy, Terms and the FAQ's security answer are drafts for counsel.

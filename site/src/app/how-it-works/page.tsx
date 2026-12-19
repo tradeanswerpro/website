@@ -144,7 +144,7 @@ export default function HowItWorks() {
               BOOK MY FREE DEMO
             </Link>
             <Link href="/live-demo" className="btn-ghost">
-              HEAR IT ANSWER YOUR CALL
+              WATCH IT HANDLE A CALL
             </Link>
           </div>
         </div>
