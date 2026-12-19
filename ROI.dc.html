@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Missed-Call Revenue Calculator for Contractors | Jobline</title>
+<meta name="description" content="Calculate how much revenue missed calls cost your HVAC, plumbing, electrical or roofing business — with transparent, editable assumptions.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F9FC;color:#111827;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#2B66E0}a:hover{color:#1E4FB8}
+.w{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;box-sizing:border-box}
+.btn:hover{transform:translateY(-1px)}.bp{background:#2B66E0;color:#fff}.bp:hover{background:#1E54C4;color:#fff}
+.bg{border:1px solid rgba(255,255,255,.24);color:#fff}.bg:hover{border-color:#70A5FF;color:#fff}.bl{border:1px solid #CFD7E3;color:#111827;background:#fff}.bl:hover{border-color:#2B66E0;color:#111827}
+.eb{font:600 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.lift{transition:transform .2s,border-color .2s,box-shadow .2s}.lift:hover{transform:translateY(-3px);border-color:#9DBBF5!important;box-shadow:0 14px 32px -18px rgba(17,24,39,.35)}
+.in{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.in,.pulse{animation:none}.btn,.lift{transition:none}}
+@media (max-width:760px){.w{padding:0 20px}.hm{display:none!important}}
+.cmp{border-collapse:separate;border-spacing:0;overflow:clip}.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid #EEF1F6;text-align:center;vertical-align:middle}.cmp thead th{font-weight:700;font-size:15px;background:#FBFCFE;border-bottom:1px solid #E5EAF1}.cmp tbody th{text-align:left;font-weight:500;color:#344054}.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="background: #F7F9FC; min-height: 100vh">
+<dc-import name="Nav" active="roi" hint-size="100%,68px"></dc-import>
+<header style="background: #080D18; color: #fff; padding: 140px 0 72px">
+<div class="w">
+<div class="eb" style="color: #70A5FF">ROI calculator</div>
+<h1 style="margin: 16px 0 0; font-size: clamp(38px, 4.6vw, 58px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; max-width: 860px; text-wrap: balance">How much revenue are missed calls costing your business?</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.6; color: #A9B4C6; max-width: 640px">Four numbers. Instant results. Every assumption visible and editable — no email required.</p>
+</div>
+</header>
+<section style="padding: 64px 0 96px">
+<div class="w"><dc-import name="RoiCalculator" hint-size="100%,560px"></dc-import></div>
+</section>
+<section style="padding: 0 0 104px">
+<div class="w" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<div style="background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 28px"><div class="eb" style="color: #2B66E0">Finding your missed calls</div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #344054">Check your phone carrier or VoIP call log for unanswered, voicemail and abandoned calls over the last four weeks, then divide by four. Don't forget calls that rang through to a cell phone after hours.</p></div>
+<div style="background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 28px"><div class="eb" style="color: #2B66E0">Choosing a job value</div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #344054">Use your average invoice for the kind of jobs that come in by phone. Leave out large installs if they're rare — a conservative number makes a more useful estimate.</p></div>
+<div style="background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 28px"><div class="eb" style="color: #2B66E0">Conversion and recovery</div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #344054">Not every missed caller would have booked. Set the share you think would have, then the share of that you believe an always-on answering system could realistically win back.</p></div>
+</div>
+<div class="w" style="margin-top: 16px">
+<div style="background: #080D18; color: #fff; border-radius: 14px; padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px"><h2 style="margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Want to see the real number, not an estimate?</h2><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #A9B4C6">The 30-day Recovered Revenue Pilot measures it on your actual calls, with recordings to back every booking.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn bp" href="BookDemo.dc.html">SHOW ME HOW TO RECOVER THIS</a><a class="btn bg" href="Pricing.dc.html">SEE PRICING</a></div>
+</div>
+</div>
+</section>
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
