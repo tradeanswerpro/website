@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Industry page template</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111827; background: #F7F9FC">
+
+<header style="background: #080D18; color: #fff; padding: 132px 0 96px; position: relative; overflow: hidden">
+<div style="position: absolute; inset: 0; background: radial-gradient(800px 420px at 80% 10%, rgba(57,120,246,.22), transparent 70%)" aria-hidden="true"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.2 1 460px; min-width: 0">
+<nav aria-label="Breadcrumb" style="font-size: 13px; color: #8693A8; margin-bottom: 22px"><a href="Industries.dc.html" style="color: #A9B4C6">Industries</a> <span aria-hidden="true">/</span> <span style="color: #fff">{{d.name}}</span></nav>
+<div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #70A5FF">{{d.eyebrow}}</div>
+<h1 style="margin: 16px 0 0; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance">{{d.h1}}</h1>
+<p style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: #A9B4C6; max-width: 580px">{{d.sub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px">
+<a href="#demo" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #2B66E0; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">{{d.heroCta}}</a>
+<a href="#roi" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,.24); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">CALCULATE YOUR LOST REVENUE</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="background: #0E1626; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); overflow: hidden" role="img" aria-label="{{heroAria}}">
+<div style="display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); font: 600 11px 'JetBrains Mono', monospace; color: #9AA6B8; letter-spacing: .06em"><span>CALL · {{d.hero.when}}</span><span>DEMO DATA</span></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 40px; height: 40px; border-radius: 8px; background: #3978F6; display: flex; align-items: center; justify-content: center; font-weight: 700">{{d.hero.initial}}</div><div><div style="font-weight: 700">{{d.hero.caller}}</div><div style="font-size: 13px; color: #9AA6B8; margin-top: 2px">{{d.hero.req}}</div></div></div>
+<div style="padding: 12px 14px; border-radius: 8px; background: rgba(255,255,255,.05); font-size: 14px; line-height: 1.5; color: #E6EBF3">“{{d.hero.quote}}”</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{d.hero.chips}}" as="c" hint-placeholder-count="3"><span style="font-size: 12px; padding: 5px 9px; border-radius: 4px; background: rgba(112,165,255,.12); border: 1px solid rgba(112,165,255,.25); color: #C9DAFF">{{c}}</span></sc-for></div>
+<div style="padding: 14px; border-radius: 8px; border: 1px solid {{outBd}}; background: {{outBg}}"><div style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: {{outC}}">{{d.hero.kind}}</div><div style="font-weight: 700; margin-top: 6px">{{d.hero.out}}</div></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section style="padding: 104px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">WHERE {{d.short}} JOBS SLIP AWAY</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; max-width: 760px">{{d.momentsHead}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 48px">
+<sc-for list="{{d.moments}}" as="m" hint-placeholder-count="3">
+<div style="background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: {{m.tagC}}">{{m.tag}}</span>
+<div style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em">{{m.t}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6678">{{m.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 104px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="background: #fff; border: 1px solid #E5EAF1; border-radius: 14px; overflow: hidden">
+<div style="padding: 32px 32px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end">
+<div><div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #B54708">EMERGENCY TRIAGE PLAYBOOK</div><h2 style="margin: 12px 0 0; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.025em; font-weight: 800">Exactly how urgent {{d.lower}} calls are handled.</h2></div>
+<span style="font-size: 13px; color: #5B6678; max-width: 360px">Example protocol. You approve every rule and every word before launch.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1px; background: #E5EAF1; margin-top: 28px; border-top: 1px solid #E5EAF1">
+<div style="background: #fff; padding: 28px"><div style="font-weight: 700">Escalates when…</div><div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px"><sc-for list="{{d.play.triggers}}" as="t" hint-placeholder-count="4"><span style="font-size: 14px; padding: 8px 10px; border-radius: 6px; background: #FFF8EB; border: 1px solid #F8D9A0; color: #7A3E00">{{t}}</span></sc-for></div></div>
+<div style="background: #fff; padding: 28px"><div style="font-weight: 700">Screening questions on every call</div><ol style="margin: 14px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.6; color: #344054"><sc-for list="{{d.play.questions}}" as="q" hint-placeholder-count="4"><li style="margin-bottom: 6px">{{q}}</li></sc-for></ol></div>
+<div style="background: #fff; padding: 28px; display: flex; flex-direction: column; gap: 18px"><div><div style="font-weight: 700">Approved safety wording</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #344054; padding: 12px; border-radius: 8px; background: #F7F9FC">{{d.play.safety}}</p></div><div><div style="font-weight: 700">Who gets the call</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #344054">{{d.play.route}}</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="roi" style="padding: 104px 0; background: #fff; border-top: 1px solid #E5EAF1; border-bottom: 1px solid #E5EAF1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<div style="flex: 1 1 520px"><div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">{{d.short}} ROI EXAMPLE</div><h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800">What missed calls cost a typical {{d.lower}} shop.</h2></div>
+<div style="flex: 1 1 380px; padding: 18px 20px; border-radius: 10px; background: #F7F9FC; border: 1px solid #E5EAF1; font-size: 14px; line-height: 1.6; color: #344054"><strong style="color: #111827">Worked example:</strong> {{ex.missed}} missed calls/week × 4.33 × {{ex.job}} avg job × {{ex.conv}}% would-be customers = <strong style="color: #111827">{{ex.loss}}/month</strong> at risk. {{d.roiNote}} <strong style="color: #111827">High-ticket range:</strong> {{d.ticket}} These are starting assumptions — change them below.</div>
+</div>
+<dc-import name="RoiCalculator" trade="{{trade}}" hint-size="100%,560px"></dc-import>
+</div>
+</section>
+
+<section id="demo" style="padding: 104px 0; background: #080D18; color: #fff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #70A5FF">TRY THESE {{d.short}} PROMPTS</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; max-width: 760px">Hear how it handles your callers.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 40px"><sc-for list="{{d.prompts}}" as="p" hint-placeholder-count="3"><span style="font-size: 14px; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); color: #D0D7E2">“{{p}}”</span></sc-for></div>
+<dc-import name="DemoSim" scenario="{{trade}}" only="{{demoList}}" hint-size="100%,720px"></dc-import>
+</div>
+</section>
+
+<section style="padding: 104px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">BUILT FOR {{d.short}}</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; max-width: 760px">Configured around how {{d.lower}} work actually gets booked.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1px; margin-top: 48px; background: #E5EAF1; border: 1px solid #E5EAF1; border-radius: 12px; overflow: hidden">
+<sc-for list="{{d.caps}}" as="c" hint-placeholder-count="6">
+<div style="background: #fff; padding: 26px"><div style="font-weight: 700; font-size: 17px">{{c.t}}</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #5B6678">{{c.d}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 104px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 380px; background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 32px">
+<div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">RELEVANT INTEGRATIONS</div>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #5B6678">Platforms {{d.lower}} contractors commonly run on. Every listed integration is planned — we'll confirm what's live for your system before you sign.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px"><sc-for list="{{d.integrations}}" as="i" hint-placeholder-count="4"><span style="padding: 10px 14px; border: 1px solid #E5EAF1; border-radius: 8px; font-weight: 600; font-size: 14px">{{i}} <span style="font: 600 10px 'JetBrains Mono', monospace; color: #5B6678; margin-left: 4px">PLANNED</span></span></sc-for></div>
+<a href="Integrations.dc.html" style="display: inline-block; margin-top: 20px; font-weight: 600; text-decoration: none; color: #2B66E0">Integration details →</a>
+</div>
+<article style="flex: 1.3 1 460px; background: #fff; border: 1px solid #E5EAF1; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">CASE STUDY · {{d.cs.size}}</span><span style="font: 600 11px 'JetBrains Mono', monospace; color: #B54708; background: #FFF6E5; padding: 4px 8px; border-radius: 4px">SAMPLE LAYOUT</span></div>
+<div style="font-size: 20px; font-weight: 700">[{{d.name}} customer company name]</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6678"><strong style="color: #111827">Challenge:</strong> {{d.cs.ch}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6678"><strong style="color: #111827">Solution:</strong> {{d.cs.so}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px 0; border-top: 1px solid #E5EAF1; border-bottom: 1px solid #E5EAF1"><div><div style="font-size: 20px; font-weight: 800">[000]</div><div style="font-size: 12px; color: #5B6678">Calls handled</div></div><div><div style="font-size: 20px; font-weight: 800">[00]</div><div style="font-size: 12px; color: #5B6678">Jobs booked</div></div><div><div style="font-size: 20px; font-weight: 800">[$00k]</div><div style="font-size: 12px; color: #5B6678">Revenue recovered</div></div></div>
+<blockquote style="margin: 0; padding: 14px; border: 1px dashed #CFD7E3; border-radius: 8px; font-size: 14px; color: #5B6678">[Approved customer testimonial — name, title, company. Added once the customer signs off.]</blockquote>
+</article>
+</div>
+</section>
+
+<section style="padding: 104px 0; background: #fff; border-top: 1px solid #E5EAF1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px"><div style="font: 600 12px 'JetBrains Mono', monospace; letter-spacing: .12em; color: #2B66E0">{{d.short}} FAQ</div><h2 style="margin: 14px 0 0; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800">Questions {{d.lower}} owners ask us.</h2><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.6; color: #5B6678">More in the <a href="FAQ.dc.html" style="color: #2B66E0">full FAQ</a>.</p></div>
+<div style="flex: 2 1 560px; min-width: 0"><dc-import name="Faq" items="{{d.faqs}}" hint-size="100%,420px"></dc-import></div>
+</div>
+</section>
+
+<section style="padding: 104px 0; background: #080D18; color: #fff; text-align: center">
+<div style="max-width: 860px; margin: 0 auto; padding: 0 24px">
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800">{{d.cta}}</h2>
+<p style="margin: 18px auto 0; font-size: 18px; line-height: 1.6; color: #A9B4C6; max-width: 600px">Start with a 30-day Recovered Revenue Pilot. If we don't hit the agreed booking target, your pilot fee is waived or credited.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px"><a href="BookDemo.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #2B66E0; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">BOOK MY FREE DEMO</a><a href="Pricing.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid rgba(255,255,255,.24); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">SEE PRICING</a></div>
+</div>
+<div style="max-width: 1200px; margin: 72px auto 0; padding: 32px 24px 0; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 14px">
+<span style="color: #8693A8">Other trades:</span>
+<sc-for list="{{related}}" as="r" hint-placeholder-count="7"><a href="{{r.href}}" style="color: #C3CCDA">{{r.name}}</a></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"trade":{"editor":"enum","options":["hvac","plumbing","electrical","roofing","garage","pest","landscaping","restoration"],"default":"hvac"},"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  all() {
+    const cap = (a) => a.map((x) => ({ t: x[0], d: x[1] }));
+    const fq = (a) => a.map((x) => ({ q: x[0], a: x[1] }));
+    const mo = (a) => a.map((x, i) => ({ t: x[0], d: x[1], tag: x[2] || (i === 0 ? 'HIGHEST VOLUME' : i === 1 ? 'URGENT' : 'HIGHEST VALUE'), tagC: i === 1 ? '#B54708' : '#2B66E0' }));
+    return {
+      hvac: { name: 'HVAC', short: 'HVAC', lower: 'HVAC', file: 'HVAC.dc.html', heroCta: "HEAR IT HANDLE A NO-COOL CALL", ticket: "System replacements typically run $6,000–$15,000.", play: { triggers: ["Gas or burning smell", "No heat below 40°F with an infant, elderly or medically vulnerable occupant", "No cooling in extreme heat with a vulnerable occupant", "Carbon monoxide alarm sounding"], questions: ["Is anyone in the home elderly, an infant, or medically vulnerable?", "Do you smell gas or anything burning?", "Is the system running at all?", "Is a carbon monoxide alarm going off?"], safety: "Gas smell or CO alarm: “Please leave the home now and call 911 or your gas utility from outside.”", route: "Summary texted to the on-call tech → warm transfer → backup tech → owner. If nobody answers, the caller gets a callback time by text." },
+        eyebrow: 'AI answering service for HVAC contractors',
+        h1: 'Your next AC repair customer shouldn’t reach voicemail.',
+        sub: 'When it’s 98° or 10° outside, homeowners call the first HVAC company that picks up. Jobline answers every call 24/7, triages no-heat and no-cool emergencies, and books repairs, tune-ups and replacement estimates into your schedule.',
+        hero: { when: 'SAT 9:12 PM', initial: 'M', caller: 'Michael R.', req: 'AC blowing warm · 88° inside', quote: 'It’s running but the air is warm. Can someone come today?', chips: ['AC repair', 'Same-day request', 'In service area ✓', 'No heat-sensitive occupants'], kind: '✓ JOB BOOKED', out: 'AC repair · Sun 8–10 AM · on cancellation list' },
+        momentsHead: 'Peak season is when you can least afford a missed call.',
+        moments: mo([['Heat-wave overflow', 'Every line lights up on the first 95° day. Jobline answers all of them at once, books what fits and keeps a same-day cancellation list.'], ['No heat with vulnerable occupants', 'Infants, elderly or medical needs on a no-heat call? Your protocol flags it and sends it to your on-call tech immediately.'], ['Replacement estimates', 'Calls about a 15-year-old system are booked as comfort-advisor visits — your highest-value appointments — not lumped in with repairs.']]),
+        roi: [15, 450, 35], roiNote: 'Based on mixed repair tickets, excluding system replacements.',
+        prompts: ['My AC stopped working. Can someone come today?', 'The furnace is clicking but won’t ignite.', 'How much is a new system for a 2,000 sq ft house?'],
+        demo: ['hvac', 'electrical', 'plumbing'],
+        caps: cap([['Season-aware scheduling', 'Separate windows and durations for repairs, maintenance and comfort-advisor visits.'], ['Membership capture', 'Asks whether callers are on your maintenance plan and offers it in your words if not.'], ['Gas-smell protocol', 'Gives your approved safety instruction and escalates to on-call instantly.'], ['Equipment details', 'Captures system age, brand and symptoms so techs arrive with the right parts.'], ['Tune-up campaign coverage', 'Handles the call spike from spring and fall tune-up pushes without extra staff.'], ['Financing and warranty questions', 'Answers from your approved FAQ, then books the follow-up.']]),
+        integrations: ['ServiceTitan', 'Housecall Pro', 'Jobber', 'Google Calendar'],
+        cs: { size: '6 TRUCKS · RESIDENTIAL', ch: 'Summer overflow and after-hours calls going to voicemail while two CSRs were swamped.', so: '24/7 answering with same-day booking, a cancellation list and on-call routing for no-cool calls with vulnerable occupants.' },
+        faqs: fq([['Can it tell an emergency from a routine repair?', 'Yes. You define the rules — for example, no heat below 40°F, no cooling with an elderly occupant, or any gas smell — and the AI asks the screening questions on every call. Matching calls go to your on-call tech; everything else gets booked.'], ['Will it book replacement estimates differently from repairs?', 'Yes. Set different windows, durations and staff for comfort-advisor visits. The AI captures system age and symptoms so the advisor arrives prepared.'], ['Can it sell maintenance memberships?', 'It can ask whether callers are members, explain your plan using your approved wording, and either book the first tune-up or flag the caller for follow-up.'], ['What about diagnostic fees?', 'The AI quotes the trip or diagnostic fee you set and confirms the caller accepts it before booking — fewer surprise conversations at the door.']]),
+        cta: 'Stop losing peak-season calls to voicemail.' },
+      plumbing: { name: 'Plumbing', short: 'PLUMBING', lower: 'plumbing', file: 'Plumbing.dc.html', heroCta: "HEAR IT HANDLE A BURST-PIPE CALL", ticket: "A $400 leak repair can become a $4,000 repipe.", play: { triggers: ["Active leak or burst pipe", "Sewage backing up into the home", "No water to the property", "Water near outlets or the electrical panel"], questions: ["Is water still flowing right now?", "Do you know where your main shutoff is?", "Is water near outlets or the panel?", "Is sewage coming up through any drains?"], safety: "Water near electrical: “Please stay out of that area and don’t touch switches. Shut off the main only if you can reach it safely.”", route: "Summary texted to the on-call plumber → warm transfer → backup → owner, with the after-hours rate confirmed first." },
+        eyebrow: 'AI receptionist for plumbers',
+        h1: 'Every unanswered plumbing call is another job someone else gets.',
+        sub: 'Burst pipes, backed-up drains and dead water heaters don’t wait for business hours. Jobline answers instantly, gives your approved shutoff guidance, pages your on-call plumber for true emergencies and books everything else.',
+        hero: { when: 'TUE 2:07 AM', initial: 'S', caller: 'Sarah T.', req: 'Burst pipe under kitchen sink', quote: 'Water is everywhere. I need someone now.', chips: ['Emergency', 'Main shutoff off ✓', 'In service area ✓', 'After-hours rate accepted'], kind: '⚠ ESCALATED TO ON-CALL', out: 'Warm transfer to on-call plumber · 18s' },
+        momentsHead: 'Plumbing emergencies go to whoever answers first.',
+        moments: mo([['Drain and sewer backups', 'Screens for multiple fixtures backing up so main-line jobs get flagged for a camera inspection.'], ['Active leaks at 2 AM', 'Shutoff guidance first, then a warm transfer to your on-call plumber with the address already texted.'], ['Water heater failures', 'Captures tank size, fuel type and age so you can quote repair or replacement on the first visit.']]),
+        roi: [14, 400, 40], roiNote: 'Service-call tickets; water heater replacements raise the average.',
+        prompts: ['I have a burst pipe and need emergency service.', 'My water heater is leaking from the bottom.', 'Every drain in the house is backing up.'],
+        demo: ['plumbing', 'restoration', 'hvac'],
+        caps: cap([['Emergency triage', 'Your criteria decide what gets a truck tonight versus first thing tomorrow.'], ['Shutoff guidance', 'Optional, in your approved wording — limits damage before your plumber arrives.'], ['Water heater qualification', 'Tank vs. tankless, fuel, age and symptoms captured on every call.'], ['Upsell flags', 'Recurring clogs and old homes flagged for camera, jetting or repipe estimates.'], ['After-hours pricing disclosure', 'States your emergency rate before dispatch, so the caller agrees up front.'], ['Property manager calls', 'Captures unit, tenant contact, access instructions and PO numbers.']]),
+        integrations: ['ServiceTitan', 'Housecall Pro', 'Jobber', 'Google Calendar'],
+        cs: { size: '3 TRUCKS · OWNER-OPERATOR', ch: 'Owner answering emergency calls from job sites; routine calls missed during jobs.', so: 'Emergency triage with on-call paging, after-hours rate disclosure and automatic booking for routine work.' },
+        faqs: fq([['Does it tell callers how to shut off their water?', 'Only if you want it to. You approve the exact wording, and the AI never improvises plumbing advice beyond your script.'], ['How does after-hours pricing work?', 'The AI states your after-hours or emergency rate before dispatching and records the caller’s agreement.'], ['Can it handle landlord and property-manager calls?', 'Yes. It captures the unit, tenant contact, access instructions and billing details or PO numbers.'], ['What if my on-call plumber doesn’t pick up?', 'It follows your backup chain — second tech, then owner — and texts the caller with an expected callback time.']]),
+        cta: 'Answer every emergency. Book every routine call.' },
+      electrical: { name: 'Electrical', short: 'ELECTRICAL', lower: 'electrical', file: 'Electrical.dc.html', heroCta: "HEAR IT HANDLE A BREAKER CALL", ticket: "Panel upgrades and EV chargers run $2,500–$15,000.", play: { triggers: ["Burning smell or smoke", "Sparking or buzzing outlet or panel", "Partial loss of power", "Water on or near electrical equipment"], questions: ["Do you smell burning or see smoke?", "Is anything sparking, buzzing or hot to the touch?", "Has part of the home lost power?", "Is water near the panel or any outlets?"], safety: "Smoke or fire: “Leave the home and call 911.” Sparking: “If you can do it safely, switch that breaker off and stay clear.”", route: "On-call electrician paged with the hazard summary → warm transfer → backup chain. Non-hazard calls are booked as service visits." },
+        eyebrow: 'AI answering service for electricians',
+        h1: 'Never let another electrical service request disappear.',
+        sub: 'Electrical calls range from a dead outlet to a burning smell. Jobline screens every call for safety first, routes hazards to your on-call electrician, and books panel upgrades, EV chargers and service calls as the right appointment type.',
+        hero: { when: 'THU 6:48 PM', initial: 'D', caller: 'Dev P.', req: 'Breaker trips when dryer runs', quote: 'My breaker keeps tripping. Can someone take a look?', chips: ['Service call', 'Safety screen passed ✓', 'Home built 1978', 'Panel upgrade candidate'], kind: '✓ JOB BOOKED', out: 'Breaker diagnostic · Fri 1–3 PM' },
+        momentsHead: 'Safety first. Then the job on your calendar.',
+        moments: mo([['Service calls while you’re in a panel', 'Dead outlets, flickering lights, tripping breakers — booked while your hands are full.'], ['Safety hazards', 'Burning smells, sparking or water near the panel are flagged and escalated by your protocol.'], ['EV chargers and panel upgrades', 'High-ticket projects booked as estimates, with panel size and garage details captured.']]),
+        roi: [10, 375, 35], roiNote: 'Service-call average; panel and EV projects are significantly higher.',
+        prompts: ['My breaker keeps tripping. Can someone take a look?', 'An outlet sparked and now smells like burning.', 'I need a quote for a Level 2 EV charger.'],
+        demo: ['electrical', 'hvac', 'garage'],
+        caps: cap([['Safety screening', 'Asks your hazard questions on every call and escalates anything that matches.'], ['Panel and EV qualification', 'Vehicle, panel amperage, garage location and run distance captured up front.'], ['Permit-aware scheduling', 'Longer windows for permitted work; quick slots for service calls.'], ['Generator inquiries', 'Standby generator leads captured with home size and fuel source.'], ['Commercial routing', 'Commercial and builder calls go to the right estimator or GC contact.'], ['Photo requests by SMS', 'Texts a link so customers can send panel or outlet photos before the visit.']]),
+        integrations: ['ServiceTitan', 'Housecall Pro', 'Jobber', 'Google Calendar'],
+        cs: { size: '4 VANS · RESIDENTIAL + LIGHT COMMERCIAL', ch: 'EV-charger and panel inquiries lost while electricians were on jobs.', so: 'Safety-first triage, EV and panel qualification, and estimate booking with photo requests by SMS.' },
+        faqs: fq([['Will the AI give electrical advice?', 'No. It only gives safety instructions you approve — such as leaving a breaker off — and then books or escalates. It never diagnoses.'], ['Can it qualify EV charger installs?', 'Yes. It asks about the vehicle, panel size, garage location and distance from the panel, and can text a link for panel photos.'], ['Can it route commercial calls differently?', 'Yes. Commercial, builder and residential calls can each go to a different calendar, estimator or transfer number.'], ['What counts as an emergency?', 'You decide. Common rules include a burning smell, sparking, partial power loss or water contact with electrical equipment.']]),
+        cta: 'Book the panel upgrade. Escalate the hazard. Miss nothing.' },
+      roofing: { name: 'Roofing', short: 'ROOFING', lower: 'roofing', file: 'Roofing.dc.html', heroCta: "HEAR IT HANDLE A STORM-DAMAGE CALL", ticket: "Full replacements commonly run $12,000–$30,000.", play: { triggers: ["Active leak into living space", "Storm damage that leaves the roof open", "Tree or limb on the roof", "Ceiling sagging with water"], questions: ["Is water coming inside right now?", "Is any ceiling sagging or stained?", "Did this happen in the recent storm?", "Do you plan to file an insurance claim?"], safety: "Sagging ceiling: “Please keep everyone out of that room and away from the light fixtures.”", route: "Tarp crew paged for active leaks. Everything else is booked into inspection slots by zone, with insurance details added to the file." },
+        eyebrow: 'Automated lead follow-up for roofing companies',
+        h1: 'Capture every roofing lead, even when you’re on the job.',
+        sub: 'Roofing leads are worth thousands, and homeowners call three companies. Jobline answers while your crews are on a roof, books inspections, follows up by SMS and absorbs the call surge after every storm.',
+        hero: { when: 'MON 7:15 AM', initial: 'A', caller: 'Angela W.', req: 'Hail damage · insurance claim', quote: 'Hail hit us last night. I think we need an inspection for insurance.', chips: ['Inspection', 'Storm lead', 'Insurance claim: yes', 'Two-story home'], kind: '✓ INSPECTION BOOKED', out: 'Free roof inspection · Sat 10 AM' },
+        momentsHead: 'High-value leads, short attention spans.',
+        moments: mo([['Post-storm surges', 'Hundreds of calls in 48 hours — answered simultaneously, with inspections booked by zone.'], ['Active leaks', 'Tarping requests routed to your emergency crew per your protocol.'], ['Replacement shoppers', 'Quote-shoppers get fast follow-up and portfolio links before competitors call back.']]),
+        roi: [8, 1200, 25], roiNote: 'Blended repair and inspection value; full replacements raise it sharply.',
+        prompts: ['Hail hit last night — can you inspect for insurance?', 'Water is dripping from my ceiling.', 'I need an estimate for a roof replacement.'],
+        demo: ['roofing', 'restoration', 'landscaping'],
+        caps: cap([['Storm-mode booking', 'Inspection slots by zip code and zone, so estimators don’t zigzag the city.'], ['Insurance claim intake', 'Captures carrier, date of loss and claim status — without giving insurance advice.'], ['Estimate follow-up', 'SMS sequences you approve, so quotes don’t go cold.'], ['Emergency tarping', 'Active leaks routed to your on-call crew.'], ['Canvassing call-backs', 'Door-hanger and yard-sign calls answered and attributed.'], ['Financing questions', 'Answers from your approved FAQ and sends your financing link.']]),
+        integrations: ['JobNimbus', 'AccuLynx', 'Jobber', 'Google Calendar'],
+        cs: { size: '4 CREWS · RESIDENTIAL', ch: 'Post-storm call spikes overwhelming a two-person office for days.', so: 'Simultaneous answering, zone-based inspection booking and automated estimate follow-up.' },
+        faqs: fq([['Can it handle a storm surge?', 'Yes. There is no hold queue — every caller is answered at once and booked into zone-based inspection slots you set.'], ['Does it help with insurance claims?', 'It captures carrier, date of loss and claim status for your team. It doesn’t give insurance advice or promise coverage.'], ['Will it follow up with people who called for a quote?', 'Yes. Approved SMS sequences check in after estimates, share your portfolio and financing link, and hand engaged leads back to your sales team.'], ['Can it book inspections by area?', 'Yes. Assign zip codes or zones to days and estimators, and the AI only offers matching slots.']]),
+        cta: 'Your next roof is ringing while you’re on one.' },
+      garage: { name: 'Garage Doors', short: 'GARAGE DOOR', lower: 'garage door', file: 'GarageDoors.dc.html', heroCta: "HEAR IT HANDLE A BROKEN-SPRING CALL", ticket: "Most repairs land at $250–$1,500 and close same day.", play: { triggers: ["Car trapped inside", "Door stuck open overnight", "Door off its track", "Snapped spring"], questions: ["Is the door open or closed right now?", "Is a vehicle trapped inside?", "Did you hear a loud bang?", "Is the door crooked or off its track?"], safety: "“Please don’t try to lift the door or pull the cables, and keep kids and pets clear.”", route: "Earliest same-day slot first. A door stuck open after hours goes to the on-call tech." },
+        eyebrow: 'AI call answering for garage door companies',
+        h1: 'Turn emergency garage door calls into booked appointments.',
+        sub: 'A stuck door or snapped spring is urgent — and customers book whoever answers first. Jobline answers on the first ring, gives your safety guidance and fills same-day slots before the caller dials the next company.',
+        hero: { when: 'WED 6:31 AM', initial: 'T', caller: 'Tom B.', req: 'Spring snapped · car trapped', quote: 'The spring snapped and my car is stuck inside.', chips: ['Same-day', 'Double door', 'Safety guidance given ✓', 'Torsion spring'], kind: '✓ JOB BOOKED', out: 'Spring replacement · Today 4–6 PM' },
+        momentsHead: 'Urgent, local and booked in minutes — by someone.',
+        moments: mo([['Car trapped inside', 'Treated as same-day priority and booked into open capacity.'], ['Door off track', 'Your safety instruction to keep clear, then a priority booking.'], ['New doors and openers', 'Captured as estimate appointments with size, style and opener preferences.']]),
+        roi: [12, 325, 45], roiNote: 'Repair tickets; new door installs are several times higher.',
+        prompts: ['The spring snapped and my car is stuck inside.', 'My door came off the track.', 'I’d like a quote on a new insulated door.'],
+        demo: ['garage', 'electrical', 'hvac'],
+        caps: cap([['Same-day capacity fill', 'Fills open slots first, so trucks don’t sit idle while phones ring.'], ['Safety guidance', 'Tells callers not to lift a door with a broken spring — in your words.'], ['Parts capture', 'Door size, spring type and opener brand recorded before dispatch.'], ['Opener and door upsells', 'Older openers flagged for replacement quotes.'], ['Commercial dock doors', 'Commercial calls routed to your commercial team.'], ['Post-job review requests', 'Optional SMS asking happy customers for a review.']]),
+        integrations: ['Housecall Pro', 'ServiceTitan', 'Jobber', 'Google Calendar'],
+        cs: { size: '3 TRUCKS · RESIDENTIAL', ch: 'Early-morning and evening emergency calls going to voicemail.', so: 'First-ring answering, safety guidance and same-day booking with parts notes for techs.' },
+        faqs: fq([['Can it book same-day jobs?', 'Yes. It sees the open capacity you allow and offers the earliest same-day slot first.'], ['Does it give safety advice?', 'Only the guidance you approve — for example, don’t lift a door with a broken spring or stand under a door off its track.'], ['Can it quote prices?', 'It can share your published service-call fee or price ranges you approve. Final pricing stays with your technician.'], ['Can it capture what parts are needed?', 'Yes — single or double door, spring type if known, opener brand and age.']]),
+        cta: 'Be the first company that answers.' },
+      pest: { name: 'Pest Control', short: 'PEST CONTROL', lower: 'pest control', file: 'PestControl.dc.html', heroCta: "HEAR IT HANDLE A PEST CALL", ticket: "Recurring plans are worth $500–$3,000 a year per home.", play: { triggers: ["Stinging insects at an entry", "Termite swarm inside the home", "Suspected bed bugs", "Household member with a sting allergy"], questions: ["What are you seeing, and where?", "Is anyone allergic to stings?", "Are there children or pets in the home?", "Is the activity inside or outside?"], safety: "Stinging insects with an allergy: “Keep everyone inside and away from the nest. If someone is stung and struggles to breathe, call 911.”", route: "Priority same-day slot, then your recurring plan is offered once the visit is booked." },
+        eyebrow: 'AI receptionist for pest control companies',
+        h1: 'Capture every pest inquiry before customers call someone else.',
+        sub: 'Pest calls are emotional and urgent — and every one is a chance at a recurring plan. Jobline answers instantly, identifies the pest, notes kids and pets, books the inspection and flags callers for your quarterly program.',
+        hero: { when: 'MON 7:58 AM', initial: 'G', caller: 'Grace L.', req: 'Mice in pantry & ceiling', quote: 'We found mouse droppings in the pantry this morning.', chips: ['Rodent', 'Dog on site', 'Interested in plan', 'Single-family'], kind: '✓ INSPECTION BOOKED', out: 'Rodent inspection · Tue 9–11 AM' },
+        momentsHead: 'Every first call is a recurring customer — if you answer.',
+        moments: mo([['Swarm season', 'Termite and ant swarms spike spring call volume. Every caller still gets an answer.'], ['Bed bugs and stinging insects', 'Higher-urgency pests routed and booked per your protocol.'], ['One-time to recurring', 'Every booked caller hears your service plan, in your words.']]),
+        roi: [12, 250, 40], roiNote: 'First-service value only; recurring plans add lifetime value on top.',
+        prompts: ['We found mouse droppings in the pantry.', 'There’s a termite swarm in our living room.', 'There’s a wasp nest by our front door.'],
+        demo: ['pest', 'landscaping', 'hvac'],
+        caps: cap([['Pest identification', 'Asks the right questions to tell carpenter ants from termites.'], ['Kids, pets and allergies', 'Captured so technicians plan the treatment.'], ['Recurring plan offers', 'Your plan, your wording, offered on every new-customer call.'], ['Termite inspections', 'Booked with the right window and real-estate deadlines noted.'], ['Commercial accounts', 'Restaurants and property managers routed to your commercial team.'], ['Re-service requests', 'Existing customers rebooked without tying up the office.']]),
+        integrations: ['FieldRoutes', 'PestPac', 'Jobber', 'Google Calendar'],
+        cs: { size: '5 ROUTES · RESIDENTIAL', ch: 'Spring call spikes and one-time callers never offered a plan.', so: 'Instant answering with pest ID, plan offers on every call and re-service handling for existing customers.' },
+        faqs: fq([['Can it offer our recurring plans?', 'Yes, using the plan names, prices and wording you approve. Interested callers are booked or flagged for your sales team.'], ['Can it handle re-service requests?', 'Yes. Existing customers can request a re-service, and the AI books it under your guarantee rules.'], ['Does it ask about pets and children?', 'Yes, on every call — so technicians can plan treatment and the customer feels taken care of.'], ['Can it work with FieldRoutes or PestPac?', 'Both are planned integrations. We’ll confirm current status for your account before launch; until then, bookings can go to a shared calendar.']]),
+        cta: 'Turn this season’s calls into next year’s routes.' },
+      landscaping: { name: 'Landscaping', short: 'LANDSCAPING', lower: 'landscaping', file: 'Landscaping.dc.html', heroCta: "HEAR IT HANDLE A QUOTE REQUEST", ticket: "Weekly maintenance runs about $200 a month; design-build projects can reach $20,000.", play: { triggers: ["Broken irrigation line flooding", "Fallen tree or limb on the property", "Storm debris blocking a driveway"], questions: ["Is water still running?", "Is anything blocking a driveway or entry?", "Is a limb touching a power line?"], safety: "Limb on a power line: “Please stay well away and call your utility right away.”", route: "Crew lead texted with photos requested from the customer, then the next priority slot is booked." },
+        eyebrow: 'AI answering service for landscapers',
+        h1: 'Keep your schedule full while your crews are in the field.',
+        sub: 'In spring the phone rings all day while you’re running crews. Jobline answers every quote request, qualifies property size and services, books estimate walks and follows up so seasonal leads become year-round contracts.',
+        hero: { when: 'THU 12:40 PM', initial: 'R', caller: 'Rob K.', req: 'Weekly mowing + spring cleanup', quote: 'Can I get a quote for weekly mowing and spring cleanup?', chips: ['Maintenance', '⅓ acre', 'April start', 'Recurring'], kind: '✓ ESTIMATE BOOKED', out: 'Property walk · Fri 11 AM' },
+        momentsHead: 'Spring rush leads don’t wait for you to get off the mower.',
+        moments: mo([['Spring rush', 'Quote calls answered all day while crews are out, booked by route.'], ['Irrigation and storm cleanup', 'Broken heads and fallen limbs routed per your priorities.'], ['Design/build projects', 'Hardscape and install leads captured with budget and timeline.']]),
+        roi: [10, 300, 30], roiNote: 'First-month value; annual maintenance contracts are worth far more.',
+        prompts: ['Can I get a quote for weekly mowing and spring cleanup?', 'Our sprinkler line is broken.', 'We want a quote on a paver patio.'],
+        demo: ['landscaping', 'pest', 'roofing'],
+        caps: cap([['Property qualification', 'Lot size, services and gate or pet details captured before the walk.'], ['Route-aware booking', 'Estimate walks grouped by area so you’re not crossing town.'], ['Recurring contract capture', 'Maintenance callers flagged for weekly or bi-weekly programs.'], ['Irrigation and snow', 'Seasonal service requests routed to the right crew lead.'], ['Design/build qualification', 'Budget range and timeline captured for bigger projects.'], ['Seasonal follow-up', 'Approved SMS check-ins for fall cleanup and next spring.']]),
+        integrations: ['Jobber', 'Aspire', 'LMN', 'Google Calendar'],
+        cs: { size: '5 CREWS · RESIDENTIAL MAINTENANCE', ch: 'Owner too busy in-season to return quote calls quickly.', so: 'Every quote request answered and booked as a route-grouped property walk, with recurring contracts flagged.' },
+        faqs: fq([['Can it quote prices?', 'It can share starting prices or ranges you approve. Most landscapers prefer it to book a property walk for a firm quote.'], ['Can it book estimates by area?', 'Yes. Assign neighborhoods or zip codes to days so walks fit your routes.'], ['What about existing customers?', 'It can take skip requests, add-on services and billing questions and pass them to your office.'], ['Does it work for snow removal?', 'Yes. Seasonal call flows can switch on when you need them.']]),
+        cta: 'Fill the calendar without leaving the job.' },
+      restoration: { name: 'Restoration', short: 'RESTORATION', lower: 'restoration', file: 'Restoration.dc.html', heroCta: "HEAR IT HANDLE A WATER-DAMAGE CALL", ticket: "Mitigation and rebuild projects run $5,000–$50,000, often insurance-funded.", play: { triggers: ["Any active water loss", "Sewage or contaminated water", "Fire or smoke damage", "Mold after a leak"], questions: ["Is water still coming in, and from where?", "Is it clean water, gray water or sewage?", "How large is the area, and how deep is the water?", "Is power to that area off?"], safety: "“Please stay out of standing water if outlets or appliances may be under water.”", route: "Crew lead paged by call and text → backup chain until someone confirms → caller promised a callback within 15 minutes." },
+        eyebrow: '24/7 answering for restoration companies',
+        h1: 'When water damage happens, every unanswered call matters.',
+        sub: 'Water, fire and mold losses happen at 3 AM, and the first company to answer usually gets the job. Jobline answers instantly, captures loss and insurance details, and pages your on-call crew lead within minutes.',
+        hero: { when: 'SUN 3:22 AM', initial: 'N', caller: 'The Nguyen family', req: 'Basement flood · sump failure', quote: 'Our basement flooded overnight. Do you work with insurance?', chips: ['Active water loss', 'Clean water', 'Insurance: yes', 'Power off ✓'], kind: '⚠ ON-CALL PAGED', out: 'Crew lead callback confirmed · 6 min' },
+        momentsHead: 'In restoration, speed to answer is speed to the job.',
+        moments: mo([['Insurance and adjuster calls', 'Captured with carrier, claim number and adjuster contact for the job file.', 'EVERY JOB'], ['Overnight water losses', 'Paged to your on-call crew lead with source, category and depth recorded.'], ['Fire and mold assessments', 'Booked as assessments, with photos requested by SMS before arrival.']]),
+        roi: [5, 3500, 30], roiNote: 'Mitigation-job average; reconstruction work raises it.',
+        prompts: ['Our basement flooded overnight. Do you work with insurance?', 'We had a kitchen fire and there’s smoke everywhere.', 'I think there’s mold behind the drywall.'],
+        demo: ['restoration', 'plumbing', 'roofing'],
+        caps: cap([['Loss intake', 'Source, category, affected area and standing-water depth captured on every call.'], ['Insurance capture', 'Carrier, claim number and adjuster contact added to the job file.'], ['On-call paging chain', 'Pages your crew lead, then backups, until someone confirms.'], ['Photo upload link', 'Homeowners send photos before you arrive so the right equipment rolls.'], ['Property managers', 'Multi-unit and commercial losses routed to your commercial lead.'], ['Referral partner lines', 'Plumber, agent and adjuster referrals tracked by source.']]),
+        integrations: ['Encircle', 'Xcelerate', 'Jobber', 'Google Calendar'],
+        cs: { size: '2 CREWS · WATER MITIGATION', ch: 'Overnight losses reaching voicemail and going to the next company on the list.', so: 'Instant loss intake, insurance capture and on-call paging with confirmed callbacks.' },
+        faqs: fq([['How fast does the on-call crew get notified?', 'Immediately. The AI pages your crew lead by call and text, then works down your backup list until someone confirms.'], ['Does it capture insurance details?', 'Yes — carrier, claim number if one exists, and adjuster contact. It doesn’t give coverage advice.'], ['Can it handle referral partners?', 'Yes. Calls from plumbers, agents and adjusters can be tagged by source so you can see who sends work.'], ['What safety guidance does it give?', 'Only what you approve — for example, staying out of standing water when electrical equipment may be affected.']]),
+        cta: 'Be the first call they reach — at any hour.' }
+    };
+  }
+  renderVals() {
+    const A = this.all();
+    const trade = A[this.props.trade] ? this.props.trade : 'hvac';
+    const d = A[trade];
+    const esc = d.hero.kind.indexOf('⚠') === 0;
+    const loss = d.roi[0] * 4.33 * d.roi[1] * d.roi[2] / 100;
+    const related = Object.keys(A).filter((k) => k !== trade).map((k) => ({ name: A[k].name, href: A[k].file }));
+    return {
+      trade, d, related, demoList: d.demo,
+      heroAria: 'Example ' + d.name + ' call handled by Jobline: ' + d.hero.req + ' — ' + d.hero.out,
+      outBd: esc ? 'rgba(245,158,11,.4)' : 'rgba(74,222,128,.35)', outBg: esc ? 'rgba(245,158,11,.08)' : 'rgba(74,222,128,.08)', outC: esc ? '#FBBF24' : '#4ADE80',
+      ex: { missed: d.roi[0], job: '$' + d.roi[1].toLocaleString('en-US'), conv: d.roi[2], loss: '$' + Math.round(loss).toLocaleString('en-US') }
+    };
+  }
+}
+</script>
+</body>
+</html>
