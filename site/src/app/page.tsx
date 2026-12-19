@@ -16,7 +16,7 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-const INTEGRATIONS = ["ServiceTitan", "Jobber", "Housecall Pro", "FieldRoutes", "PestPac", "Google Calendar"];
+const INCLUDED = ["AI call answering", "Missed-call text-back", "Calendar booking", "CRM + pipeline", "Two-way texting", "Mobile app"];
 
 const BEFORE = [
   "Calls ring out while techs are on jobs.",
@@ -53,7 +53,7 @@ const FEATURES: [string, string][] = [
   ["Emergency call routing", "Your protocols decide what counts as urgent. Those calls go straight to your on-call person."],
   ["Lead qualification", "Screens service area, job type and urgency, so trucks roll to work worth doing."],
   ["SMS follow-up", "Confirmations, reminders and estimate nudges go out automatically, cutting no-shows and lost quotes."],
-  ["CRM integration", "Customer, job and call details land in your system of record, with no double entry. (Planned per platform.)"],
+  ["Built-in CRM", "Every caller becomes a contact with the recording, notes and booking attached. Connect your field-service software through Zapier or webhooks."],
   ["Recordings and transcripts", "Hear exactly what was said on every call. Coach your team and settle disputes in seconds."],
   ["Performance analytics", "See calls, bookings and recovered revenue by week, source and trade — proof, not promises."],
   ["Bilingual support", "English and Spanish callers are served in their language, opening up customers competitors turn away."],
@@ -63,7 +63,7 @@ const OFFER: [string, string][] = [
   ["Done-for-you setup", "Live in about 48 hours."],
   ["Custom call flows", "Your services, areas and emergency rules."],
   ["AI answering + booking", "Live on your line, 24/7."],
-  ["CRM integration", "Where supported."],
+  ["CRM + mobile app", "Every lead in one place."],
   ["Weekly reporting", "Calls, bookings, revenue."],
   ["Call recordings", "Every conversation saved."],
   ["Agreed success metric", "Set together up front."],
@@ -118,12 +118,15 @@ export default function Home() {
       <section className="border-b border-line bg-white py-8">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <div>
-            <div className="eyebrow text-text">Designed to plug into the software you already run</div>
-            <div className="mt-1.5 text-xs text-muted">Integrations are planned — we confirm yours before you sign</div>
+            <div className="eyebrow text-text">One system, set up for you</div>
+            <div className="mt-1.5 text-xs text-muted">Everything below is included in every plan</div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-9 gap-y-3 text-[17px] font-bold tracking-[-0.01em] text-muted">
-            {INTEGRATIONS.map((n) => (
-              <span key={n}>{n}</span>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-bold tracking-[-0.01em] text-muted">
+            {INCLUDED.map((n) => (
+              <span key={n} className="flex items-center gap-1.5">
+                <Check size={15} aria-hidden="true" className="text-cta" />
+                {n}
+              </span>
             ))}
           </div>
         </div>
@@ -317,18 +320,18 @@ export default function Home() {
           <div className="max-w-[860px]">
             <SectionHead
               eyebrow="Integrations"
-              title="Works with the systems you already use."
-              sub="No rip-and-replace. Jobline sits in front of your phone line and hands finished work to the tools your office already runs."
+              title="Booked jobs land where your team can act on them."
+              sub="Jobline includes its own CRM, calendar, texting inbox and mobile app. Already run field-service software? We connect it through Zapier or webhooks where your platform allows."
             />
             <div className="mt-7 flex flex-wrap gap-2">
-              {["ServiceTitan", "Jobber", "Housecall Pro", "FieldRoutes", "PestPac", "Google / Outlook Calendar"].map((n) => (
+              {["Google Calendar", "Outlook Calendar", "Zapier", "Webhooks"].map((n) => (
                 <span key={n} className="rounded-lg border border-line px-3.5 py-2.5 text-sm font-semibold">
-                  {n} <span className="ml-1.5 font-mono text-[10px] font-semibold text-muted">PLANNED</span>
+                  {n}
                 </span>
               ))}
             </div>
             <p className="mt-[18px] text-[13px] text-muted">
-              We list an integration as live only once it&apos;s built and verified. <Link href="/integrations">See integration status →</Link>
+              We confirm exactly how bookings reach your software before you sign. <Link href="/integrations">See what&apos;s included →</Link>
             </p>
           </div>
         </div>
@@ -399,7 +402,7 @@ export default function Home() {
               <ul className="mt-5 list-disc pl-[18px] text-sm leading-[1.9] text-[#344054]">
                 <li>500 AI-handled calls / mo</li>
                 <li>Emergency routing + transfers</li>
-                <li>One field-service integration*</li>
+                <li>Connection to your software*</li>
                 <li>SMS follow-up sequences</li>
                 <li>Bilingual (EN/ES)</li>
                 <li>Priority support</li>
@@ -417,12 +420,12 @@ export default function Home() {
                 <li>1,500 pooled calls / mo</li>
                 <li>Multiple numbers + locations</li>
                 <li>Custom routing by branch</li>
-                <li>Integrations scoped per project*</li>
+                <li>Software connections scoped per project*</li>
                 <li>Dedicated success manager</li>
               </ul>
             </div>
           </div>
-          <p className="mt-6 text-center text-[13px] text-muted">Proposed pricing. Final pricing depends on call volume and implementation requirements. *Integrations where supported.</p>
+          <p className="mt-6 text-center text-[13px] text-muted">Proposed pricing. Final pricing depends on call volume and implementation requirements. *Via Zapier or webhooks, where your platform allows.</p>
           <div className="mt-6 text-center">
             <Link href="/pricing" className="btn-light">
               COMPARE PLANS

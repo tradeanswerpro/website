@@ -6,14 +6,14 @@ type Path = "routine" | "emergency" | "human" | "out";
 
 const TRUNK: [string, string, string][] = [
   ["INCOMING", "Call arrives", "Forwarded from your number — overflow, after hours or all calls."],
-  ["ANSWER", "AI greets the caller", "Your company name and greeting, first ring, no hold queue."],
+  ["ANSWER", "AI greets the caller", "Your company name and greeting, answered right away."],
   ["UNDERSTAND", "Need + urgency", "What is wrong, how urgent, any safety risk."],
   ["QUALIFY", "Address + fit", "Service area, job type, customer details."],
 ];
 
 const BRANCHES: [Path, string, string, string[]][] = [
   ["routine", "Routine job", "✓ ROUTINE → BOOKED", ["Checks your availability", "Offers the best windows", "Books the job with notes", "Sends SMS confirmation"]],
-  ["emergency", "Emergency", "⚠ EMERGENCY → ESCALATED", ["Gives your approved safety guidance", "Texts summary to on-call", "Warm-transfers the caller", "Follows backup chain if needed"]],
+  ["emergency", "Emergency", "⚠ EMERGENCY → ESCALATED", ["Gives your approved safety guidance", "Texts summary to on-call", "Warm-transfers the caller", "Text alert if nobody answers"]],
   ["human", "Asks for a person", "☎ ASKS FOR A PERSON", ["Confirms who they need", "Warm-transfers to your team", "If no answer: detailed message", "Callback time texted to caller"]],
   ["out", "Out of area", "✕ OUT OF AREA", ["Politely explains coverage", "Offers a referral if you have one", "Logs the lead and source", "No truck rolls on bad-fit jobs"]],
 ];

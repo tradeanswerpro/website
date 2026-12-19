@@ -213,19 +213,19 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className="pb-[104px]">
         <div className="wrap flex flex-wrap gap-4">
           <div className="card flex-[1_1_380px] p-8">
-            <div className="eyebrow text-cta">Relevant integrations</div>
+            <div className="eyebrow text-cta">Your software</div>
             <p className="mt-3.5 text-[15px] leading-relaxed text-muted">
-              Platforms {d.lower} contractors commonly run on. Every listed integration is planned — we&apos;ll confirm what&apos;s live for your system before you sign.
+              Bookings land in Jobline&apos;s built-in CRM and calendar from day one. Run one of these? We connect it through Zapier or webhooks where the platform allows, and confirm what syncs before you sign.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {d.integrations.map((i) => (
                 <span key={i} className="rounded-lg border border-line px-3.5 py-2.5 text-sm font-semibold">
-                  {i} <span className="ml-1 font-mono text-[10px] font-semibold text-muted">PLANNED</span>
+                  {i}
                 </span>
               ))}
             </div>
             <Link href="/integrations" className="mt-5 inline-block font-semibold no-underline">
-              Integration details →
+              What's included →
             </Link>
           </div>
           <div className="flex-[1.3_1_460px]">

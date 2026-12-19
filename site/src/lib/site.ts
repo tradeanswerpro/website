@@ -6,6 +6,12 @@ export const SITE = {
   // Reserved fictional numbers (555-01xx). Replace before launch.
   demoPhone: "(512) 555-0142",
   demoTel: "+15125550142",
+  // White-labeled HighLevel app where customers sign in (e.g. https://app.yourdomain.com).
+  appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "",
+  // HighLevel booking calendar widget URL for demo scheduling
+  // (e.g. https://api.leadconnectorhq.com/widget/booking/XXXX). Its host must be
+  // allowed in frame-src in public/_headers.
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   // Set NEXT_PUBLIC_DEMO_LINE_LIVE=true once the demo number reaches the live AI.
   demoLineLive: process.env.NEXT_PUBLIC_DEMO_LINE_LIVE === "true",
   salesPhone: "(512) 555-0148",

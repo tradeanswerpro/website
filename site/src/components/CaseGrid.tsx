@@ -6,7 +6,7 @@ import { ScenarioCard } from "./ui";
 const CASES: [string, string, string, string][] = [
   ["HVAC", "6 trucks · residential", "Summer overflow and after-hours calls went to voicemail while two CSRs were swamped.", "24/7 answering with same-day booking, a cancellation list and on-call routing for vulnerable occupants."],
   ["Plumbing", "3 trucks · owner-operator", "The owner answered emergency calls from job sites; routine calls were missed during jobs.", "Emergency triage with on-call paging, after-hours rate disclosure and automatic routine booking."],
-  ["Roofing", "4 crews · residential", "Post-storm call spikes overwhelmed a two-person office for days at a time.", "Simultaneous answering, zone-based inspection booking and SMS estimate follow-up."],
+  ["Roofing", "4 crews · residential", "Post-storm call spikes overwhelmed a two-person office for days at a time.", "Overflow answering, missed-call text-back, zone-based inspection booking and SMS estimate follow-up."],
   ["Electrical", "4 vans · residential + light commercial", "EV charger and panel inquiries were lost while electricians were on jobs.", "Safety-first triage, EV and panel qualification, and estimate booking with photo requests."],
   ["Pest control", "5 routes · residential", "Spring call spikes, and one-time callers were never offered a recurring plan.", "Instant answering with pest ID, plan offers on every call and re-service handling."],
   ["Restoration", "2 crews · water mitigation", "Overnight losses reached voicemail and went to the next company on the list.", "Instant loss intake, insurance capture and on-call paging with confirmed callbacks."],

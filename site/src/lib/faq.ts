@@ -6,11 +6,11 @@ export const FAQ_GENERAL = [
   },
   {
     "q": "Can the AI book directly into my scheduling software?",
-    "a": "That is the goal, and it depends on your platform. Direct booking into ServiceTitan, Jobber, Housecall Pro, FieldRoutes and PestPac is planned; we will confirm what is live for your system before you sign. Where a direct connection is not available yet, the AI books into a shared calendar or sends a structured job request your office confirms in one click."
+    "a": "The AI books into Jobline's built-in calendar, which can sync with Google or Outlook Calendar. If you dispatch from software like ServiceTitan, Jobber or Housecall Pro, we connect it through Zapier or webhooks where the platform allows. We confirm exactly what syncs for your system before you sign."
   },
   {
     "q": "What happens when someone calls with an emergency?",
-    "a": "You define what counts as an emergency — gas smell, no heat with an infant at home, active water leak, sparking outlet. When a call matches, the AI follows your protocol: it gives any safety instruction you approve, then immediately transfers to or pages your on-call person with a written summary. If nobody picks up, it follows your backup chain."
+    "a": "You define what counts as an emergency — gas smell, no heat with an infant at home, active water leak, sparking outlet. When a call matches, the AI follows your protocol: it gives any safety instruction you approve, then immediately transfers to or pages your on-call person with a written summary. If nobody picks up, your team gets an instant text alert with the details."
   },
   {
     "q": "Can the AI transfer calls to a human?",
@@ -25,12 +25,12 @@ export const FAQ_GENERAL = [
     "a": "Yes — nights, weekends and holidays, at the same quality as 10 AM on a Tuesday. You decide what happens after hours: book next-day work, route true emergencies to on-call, or take a detailed message for the morning."
   },
   {
-    "q": "Can it handle multiple calls simultaneously?",
-    "a": "Yes. There is no hold queue. During a heat wave or after a storm, every caller is answered at once, which is exactly when calls usually go to voicemail."
+    "q": "What happens on my busiest days?",
+    "a": "It's built for peak days. The AI picks up the overflow your team can't, and anyone who still gets a missed call receives an automatic text-back, so the lead isn't lost. We size your setup to your call volume during onboarding."
   },
   {
     "q": "Can it speak Spanish?",
-    "a": "Yes. The assistant can handle English and Spanish calls, switching when the caller does, and it writes job notes in English for your team."
+    "a": "Yes. Your line can be set up with an English and Spanish voice. We confirm the language setup for your callers on the demo."
   },
   {
     "q": "What happens if the AI does not understand someone?",

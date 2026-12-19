@@ -256,11 +256,24 @@ export function BookDemoForm() {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ECFDF3]">✓</span>DETAILS RECEIVED
           </div>
           <h2 className="text-2xl font-extrabold tracking-[-0.02em]">{slot ? `You're on the calendar, ${first}.` : `Thanks, ${first}. Let's pick a time.`}</h2>
-          {!slot ? (
+          {SITE.bookingUrl ? (
             <>
-              <p className="text-[15px] leading-normal text-muted">Pick a time for your 20-minute demo (Central Time).</p>
+              <p className="text-[15px] leading-normal text-muted">Pick a time for your 20-minute demo. You&apos;ll get a confirmation by text and email.</p>
+              <iframe
+                src={SITE.bookingUrl}
+                title="Book your demo"
+                loading="lazy"
+                className="h-[720px] w-full rounded-lg border border-line"
+              />
+              <p className="text-[13px] text-muted">
+                Calendar not loading? Call <a href={`tel:${SITE.salesTel}`}>{SITE.salesPhone}</a> and we&apos;ll book it with you.
+              </p>
+            </>
+          ) : !slot ? (
+            <>
+              <p className="text-[15px] leading-normal text-muted">Pick a preferred time for your 20-minute demo (Central Time).</p>
               <div className="rounded-lg border border-[#F8D9A0] bg-[#FFF8EB] px-3 py-2.5 text-xs leading-normal text-[#7A3E00]">
-                <strong>Calendar integration placeholder.</strong> Times below are illustrative. Connect Calendly, Google Calendar or HubSpot Meetings to show real availability.
+                These are requested times. A specialist confirms yours by text before the call.
               </div>
               <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Choose a day">
                 {days.map((d, i) => (

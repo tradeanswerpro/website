@@ -20,7 +20,7 @@ export const INDUSTRIES = {
         "Is a carbon monoxide alarm going off?"
       ],
       "safety": "Gas smell or CO alarm: “Please leave the home now and call 911 or your gas utility from outside.”",
-      "route": "Summary texted to the on-call tech → warm transfer → backup tech → owner. If nobody answers, the caller gets a callback time by text."
+      "route": "Summary texted to the on-call tech → warm transfer. If nobody answers, the owner gets a text alert and the caller is told when to expect a callback."
     },
     "eyebrow": "AI answering service for HVAC contractors",
     "h1": "Your next AC repair customer shouldn’t reach voicemail.",
@@ -44,7 +44,7 @@ export const INDUSTRIES = {
     "moments": [
       {
         "t": "Heat-wave overflow",
-        "d": "Every line lights up on the first 95° day. Jobline answers all of them at once, books what fits and keeps a same-day cancellation list.",
+        "d": "Every line lights up on the first 95° day. Jobline picks up the overflow, books what fits, keeps a same-day cancellation list and texts back anyone who still gets a missed call.",
         "tag": "HIGHEST VOLUME",
         "tagC": "#2B66E0"
       },
@@ -263,7 +263,7 @@ export const INDUSTRIES = {
       },
       {
         "q": "What if my on-call plumber doesn’t pick up?",
-        "a": "It follows your backup chain — second tech, then owner — and texts the caller with an expected callback time."
+        "a": "Your second contact and the owner get an instant text alert with the details, and the caller is told when to expect a callback."
       }
     ],
     "cta": "Answer every emergency. Book every routine call."
@@ -288,7 +288,7 @@ export const INDUSTRIES = {
         "Is water near the panel or any outlets?"
       ],
       "safety": "Smoke or fire: “Leave the home and call 911.” Sparking: “If you can do it safely, switch that breaker off and stay clear.”",
-      "route": "On-call electrician paged with the hazard summary → warm transfer → backup chain. Non-hazard calls are booked as service visits."
+      "route": "On-call electrician paged with the hazard summary → warm transfer, with a text alert to the owner if nobody answers. Non-hazard calls are booked as service visits."
     },
     "eyebrow": "AI answering service for electricians",
     "h1": "Panel and EV charger leads shouldn’t go to voicemail.",
@@ -446,7 +446,7 @@ export const INDUSTRIES = {
     "moments": [
       {
         "t": "Post-storm surges",
-        "d": "Hundreds of calls in 48 hours — answered simultaneously, with inspections booked by zone.",
+        "d": "Hundreds of calls in 48 hours — overflow answered by the AI, missed calls texted back, inspections booked by zone.",
         "tag": "HIGHEST VOLUME",
         "tagC": "#2B66E0"
       },
@@ -514,12 +514,12 @@ export const INDUSTRIES = {
     "cs": {
       "size": "4 CREWS · RESIDENTIAL",
       "ch": "Post-storm call spikes overwhelming a two-person office for days.",
-      "so": "Simultaneous answering, zone-based inspection booking and automated estimate follow-up."
+      "so": "Overflow answering, missed-call text-back, zone-based inspection booking and automated estimate follow-up."
     },
     "faqs": [
       {
         "q": "Can it handle a storm surge?",
-        "a": "Yes. There is no hold queue — every caller is answered at once and booked into zone-based inspection slots you set."
+        "a": "It’s built for surges: the AI takes the overflow, anyone who still gets a missed call is texted back automatically, and inspections are booked into the zone-based slots you set. We size the setup to your storm volume during onboarding."
       },
       {
         "q": "Does it help with insurance claims?",
@@ -799,7 +799,7 @@ export const INDUSTRIES = {
       },
       {
         "q": "Can it work with FieldRoutes or PestPac?",
-        "a": "Both are planned integrations. We’ll confirm current status for your account before launch; until then, bookings can go to a shared calendar."
+        "a": "Bookings land in Jobline’s built-in calendar and CRM. We can connect FieldRoutes or PestPac through Zapier or webhooks where the platform allows, and we confirm exactly what syncs before you sign."
       }
     ],
     "cta": "Turn this season’s calls into next year’s routes."
@@ -956,7 +956,7 @@ export const INDUSTRIES = {
         "Is power to that area off?"
       ],
       "safety": "“Please stay out of standing water if outlets or appliances may be under water.”",
-      "route": "Crew lead paged by call and text → backup chain until someone confirms → caller promised a callback within 15 minutes."
+      "route": "Crew lead paged by call and text → text alerts to your backup contacts until someone confirms → caller told when to expect a callback."
     },
     "eyebrow": "24/7 answering for restoration companies",
     "h1": "At 3 AM, the first company to answer gets the loss.",

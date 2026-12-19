@@ -19,7 +19,7 @@ const FALLBACK: [string, string][] = [
   ["On request.", "Any caller who asks for a person gets transferred — no loops, no arguing."],
   ["By rule.", "Emergencies, VIP customers, commercial accounts or specific job types go straight to your team."],
   ["When unsure.", "If the AI isn't confident, it transfers or takes a detailed message — it never guesses on price or availability."],
-  ["Backup chain.", "If the first person doesn't answer, it tries the next, then texts the caller a callback time."],
+  ["No answer.", "If nobody picks up, the AI takes a detailed message, your team gets an instant text alert and the caller is told when to expect a callback."],
 ];
 
 const SETUPS: [string, string, string, boolean][] = [
@@ -30,7 +30,7 @@ const SETUPS: [string, string, string, boolean][] = [
 
 const TIMELINE: [string, string, string][] = [
   ["HOUR 0", "Kickoff call", "45 minutes on services, service area, pricing rules, booking windows and emergencies."],
-  ["HOURS 1–24", "We build it", "Call flows, your emergency playbook, transfer rules and calendar connection. FSM integrations can add time."],
+  ["HOURS 1–24", "We build it", "Call flows, your emergency playbook, transfer rules and calendars. Connecting other software can add time."],
   ["HOURS 24–48", "You test it", "Call it yourself, listen to sample recordings and request changes before launch."],
   ["LAUNCH", "Turn on forwarding", "A two-minute change with your phone carrier. Your number stays the same."],
   ["WEEKLY", "Report + tune", "Calls, bookings and recovered revenue, plus script tweaks from real calls."],

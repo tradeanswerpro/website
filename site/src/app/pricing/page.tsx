@@ -16,7 +16,7 @@ const TIERS: Tier[] = [
     price: "$199",
     incl: "150 AI-handled calls / month",
     over: "$1.25",
-    feats: ["24/7 answering, 1 number, 1 location", "Booking into Google or Outlook Calendar", "SMS confirmations", "Emergency transfer to one number", "Recordings + transcripts (90 days)", "Email support"],
+    feats: ["24/7 answering, 1 number, 1 location", "Booking into Google or Outlook Calendar", "SMS confirmations", "Emergency transfer to one number", "Call recordings + transcripts", "Email support"],
     cta: "START WITH STARTER",
   },
   {
@@ -27,12 +27,12 @@ const TIERS: Tier[] = [
     over: "$1.00",
     feats: [
       "Everything in Starter",
-      "Emergency routing + backup on-call chain",
+      "Emergency routing + owner text alerts",
       "Missed-call text-back + SMS follow-up",
-      "One field-service integration*",
+      "Zapier / webhook connection to your software*",
       "Bilingual English / Spanish",
       "Weekly recovered-revenue report",
-      "Recordings + transcripts (12 months)",
+      "Pipeline for estimates and quotes",
       "Priority phone + email support",
     ],
     cta: "START MY RECOVERY PILOT",
@@ -45,7 +45,7 @@ const TIERS: Tier[] = [
     from: true,
     incl: "1,500 pooled calls / month",
     over: "$0.80",
-    feats: ["Everything in Pro", "Multiple numbers + locations", "Routing by branch, zone or trade", "Integrations scoped per project*", "Custom reporting by location", "Dedicated success manager"],
+    feats: ["Everything in Pro", "Multiple numbers + locations", "Routing by branch, zone or trade", "Software connections scoped per project*", "Custom reporting by location", "Dedicated success manager"],
     cta: "TALK TO SALES",
   },
 ];
@@ -55,23 +55,22 @@ const ROWS: [string, string, string, string][] = [
   ["AI-handled calls included", "150", "500", "1,500 pooled"],
   ["Overage per additional call", "$1.25", "$1.00", "$0.80"],
   ["Locations / phone numbers", "1 / 1", "1 / up to 3", "Multiple"],
-  ["24/7 answering, simultaneous calls", "✓", "✓", "✓"],
-  ["Appointment booking", "Calendar", "Calendar or FSM*", "Calendar or FSM*"],
-  ["Emergency routing", "Transfer to 1 number", "Rules + backup chain", "By branch / zone"],
+  ["24/7 AI answering", "✓", "✓", "✓"],
+  ["Appointment booking", "Built-in calendar", "Built-in calendar", "Calendars per location"],
+  ["Emergency routing", "Transfer to 1 number", "Rules + text alerts", "By branch / zone"],
   ["Missed-call text-back", "—", "✓", "✓"],
   ["SMS follow-up sequences", "Confirmations only", "✓", "✓"],
   ["Bilingual English / Spanish", "—", "✓", "✓"],
-  ["Field-service software integration", "—", "1, where supported*", "Scoped per project*"],
-  ["Recordings + transcripts", "90 days", "12 months", "Custom"],
+  ["Connection to your field-service software", "—", "1 via Zapier or webhook*", "Scoped per project*"],
+  ["Call recordings + transcripts", "✓", "✓", "✓"],
   ["Reporting", "Dashboard", "+ weekly revenue report", "+ per-location"],
   ["Support", "Email", "Priority phone + email", "Dedicated manager"],
-  ["Human backup for complex calls", "Add-on (planned)", "Add-on (planned)", "Add-on (planned)"],
   ["Setup", "Done-for-you · ~48 hrs", "Done-for-you · ~48 hrs", "Scoped project"],
 ];
 
 const PILOT: [string, string][] = [
   ["Before launch:", "we agree in writing on the booking target (for example, 10 booked jobs in 30 days), how bookings are counted, eligibility and the pilot fee."],
-  ["Setup in about 48 hours, no setup fee:", "done-for-you call flows, your emergency playbook, and CRM integration where supported."],
+  ["Setup in about 48 hours, no setup fee:", "done-for-you call flows, your emergency playbook, and your calendar and CRM set up."],
   ["During the pilot:", "AI answering and booking on your line, weekly performance reports and every call recorded."],
   ["Day 30:", "we review results against the target together. Hit it, and you choose a plan. Miss it, and the pilot fee is waived or credited per the agreed terms."],
   ["No charge for calls the AI couldn't handle,", "and no long-term commitment. Cancel by turning off call forwarding."],
@@ -81,9 +80,8 @@ const FAQS = [
   ["What counts as an AI-handled call?", "Any call the AI answers and holds a conversation on. Spam, robocalls and wrong numbers under 20 seconds are not counted against your allowance."],
   ["What happens if I go over my allowance?", "Calls are never dropped. Additional calls are billed at your plan's published overage rate, and we will suggest a plan change if another tier would cost less."],
   ["Is there a setup fee?", "No. Standard done-for-you setup is included on Starter and Pro and usually takes about 48 hours. Multi-location rollouts and complex integrations are scoped and quoted before you commit, never after the demo."],
-  ["Can I add a human backup?", "A human safety-net add-on is planned: the AI answers first, and a live person handles calls your rules flag as complex. Ask about availability on your demo."],
   ["Is there a contract?", "No long-term commitment during the 30-day pilot. After that, plans are month-to-month unless you choose otherwise."],
-  ["Are integrations included?", "Pro includes one field-service integration where it is supported for your platform. All integrations are currently planned; we confirm availability for your system before you sign."],
+  ["Are integrations included?", "Every plan includes the built-in CRM, calendar, texting inbox and mobile app. Pro adds one connection to your field-service software through Zapier or webhooks, where your platform allows. We confirm what syncs before you sign."],
 ].map(([q, a]) => ({ q, a }));
 
 export default function Pricing() {
@@ -132,7 +130,7 @@ export default function Pricing() {
         </div>
         <p className="wrap mt-5 text-center text-[13px] leading-relaxed text-muted">
           Proposed pricing; final pricing depends on usage and implementation requirements. An &quot;AI-handled call&quot; is any call the AI answers and holds a conversation on; spam and wrong numbers under 20
-          seconds are not counted. *Integrations only where supported for your platform — all are currently planned.
+          seconds are not counted. *Connections to other software only where your platform allows, via Zapier or webhooks.
         </p>
       </section>
 
@@ -176,7 +174,7 @@ export default function Pricing() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3.5 text-[13px] text-muted">*ServiceTitan, Jobber, Housecall Pro, FieldRoutes and PestPac integrations are planned. We confirm availability for your platform before you sign.</p>
+          <p className="mt-3.5 text-[13px] text-muted">*ServiceTitan, Jobber, Housecall Pro, FieldRoutes, PestPac and similar tools connect through Zapier or webhooks where the platform allows. We confirm exactly what syncs before you sign.</p>
         </div>
       </section>
 

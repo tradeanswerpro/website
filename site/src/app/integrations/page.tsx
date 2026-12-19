@@ -1,36 +1,30 @@
-import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata = {
-  title: "Integrations — ServiceTitan, Jobber, Housecall Pro & More",
-  description: "How Jobline connects to the field-service and calendar tools contractors use. Honest integration status for ServiceTitan, Jobber, Housecall Pro, FieldRoutes, PestPac and calendars.",
+  title: "Integrations — Built-In CRM, Calendar & Your Field-Service Software",
+  description: "Every call, text and booking lands in Jobline's built-in CRM, calendar and mobile app. Connect ServiceTitan, Jobber, Housecall Pro and other tools through Zapier or webhooks.",
   alternates: { canonical: "/integrations" },
 };
 
-const FLOW = ["Incoming call", "AI conversation", "Qualification", "Booking", "CRM update", "Reporting"];
-const PLATFORMS: [string, string, string][] = [
-  ["ServiceTitan", "Intended: create customers and jobs, book into dispatch board capacity, attach call recordings.", "For HVAC · Plumbing · Electrical"],
-  ["Jobber", "Intended: create clients and requests, schedule visits and assessments, sync notes.", "For Landscaping · Cleaning · General"],
-  ["Housecall Pro", "Intended: create customers and jobs, book into available windows, add job notes.", "For HVAC · Plumbing · Garage doors"],
-  ["FieldRoutes", "Intended: create customers, book initial services and capture recurring-plan interest.", "For Pest control · Lawn care"],
-  ["PestPac", "Intended: create accounts and service orders, book inspections and re-services.", "For Pest control"],
-  ["Google & Outlook Calendar", "Intended: read availability and write appointments with customer and job details.", "For every trade"],
+const FLOW = ["Incoming call", "AI conversation", "Qualification", "Booking", "Contact + notes", "Reporting"];
+const BUILT_IN: [string, string][] = [
+  ["Contacts & CRM", "Every caller becomes a contact, with the recording, transcript, notes and booking attached. Existing customers are matched by phone number."],
+  ["Calendars & booking", "The AI books into the calendars and windows you set. Sync with Google or Outlook Calendar so your team sees jobs where they already look."],
+  ["Two-way texting", "Missed-call text-back, booking confirmations and reminders go out from your business number, and replies land in one inbox."],
+  ["Pipeline", "Track estimates and quotes from first call to won job, so follow-up doesn't depend on someone remembering."],
+  ["Mobile app", "See calls, reply to texts and check today's bookings from the truck."],
+  ["Reporting", "Calls answered, missed calls recovered, appointments booked and where every lead came from."],
 ];
+const PLATFORMS = ["ServiceTitan", "Jobber", "Housecall Pro", "FieldRoutes", "PestPac", "QuickBooks"];
 const MAPPING: [string, string][] = [
-  ["Caller name + phone", "Customer record (matched if they're existing)"],
-  ["Service address", "Location, checked against your service area"],
-  ["Problem in their words", "Job summary + job type"],
-  ["Urgency + safety answers", "Priority tag; emergency flag if escalated"],
-  ["Booked window", "Appointment on the right calendar or tech"],
-  ["Trade details (system age, roof type, pest…)", "Job notes for the technician"],
-  ["Recording + transcript", "Link attached to the job"],
+  ["Caller name + phone", "Contact record (matched if they're an existing customer)"],
+  ["Service address", "Contact address, checked against your service area"],
+  ["Problem in their words", "Call summary in the contact's notes"],
+  ["Urgency + safety answers", "Tags such as emergency or same-day, plus an instant text alert"],
+  ["Booked window", "Appointment on the right calendar"],
+  ["Trade details (system age, roof type, pest…)", "Custom fields your techs can read before the visit"],
+  ["Recording + transcript", "Saved with the conversation"],
   ["How they found you", "Lead source, for recovered-revenue reporting"],
-];
-const FALLBACKS: [string, string][] = [
-  ["Shared calendar", "Bookings land on a calendar your dispatcher already watches."],
-  ["Structured job email", "Customer, address, issue, urgency and recording link — ready to paste."],
-  ["Instant SMS alerts", "Owners and dispatchers get a text for every booking or escalation."],
-  ["Webhook / Zapier-style export", "Send call outcomes to any system that accepts incoming data. (Planned.)"],
 ];
 
 export default function Integrations() {
@@ -38,8 +32,8 @@ export default function Integrations() {
     <>
       <PageHero
         eyebrow="Integrations"
-        title="Works with the systems you already use."
-        sub={'No rip-and-replace. Jobline sits in front of your phone line and hands finished work to the tools your office already runs. We only call an integration "live" once it\'s built and verified.'}
+        title="One place for every call, text and booking."
+        sub="Jobline comes with its own CRM, calendar, texting inbox and mobile app, so booked jobs are usable on day one. Already run field-service software? We connect it through Zapier or webhooks where your platform allows."
       >
         <div className="mt-12 flex flex-wrap items-center gap-2.5 text-sm font-semibold">
           {FLOW.map((s, i) => (
@@ -57,57 +51,55 @@ export default function Integrations() {
 
       <section className="py-24">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <div className="eyebrow text-cta">Integration status</div>
-              <h2 className="mt-3.5 text-[clamp(28px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.03em]">Where each connection stands.</h2>
-            </div>
-            <div className="flex flex-wrap gap-4 text-[13px] text-muted">
-              <span>
-                <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#067647]" />
-                Live
-              </span>
-              <span>
-                <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-cta" />
-                Planned
-              </span>
-              <span>
-                <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[#CFD7E3]" />
-                On request
-              </span>
-            </div>
+          <div className="max-w-[740px]">
+            <div className="eyebrow text-cta">Built in</div>
+            <h2 className="mt-3.5 text-[clamp(28px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.03em]">Everything a booked job needs, without another subscription.</h2>
           </div>
           <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {PLATFORMS.map(([n, d, f]) => (
+            {BUILT_IN.map(([n, d]) => (
               <div key={n} className="card p-[26px]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-xl font-extrabold">{n}</span>
-                  <span className="rounded bg-[#EEF4FF] px-2 py-1 font-mono text-[11px] font-semibold text-[#1E4FB8]">PLANNED</span>
+                  <span className="rounded bg-[#ECFDF3] px-2 py-1 font-mono text-[11px] font-semibold text-[#067647]">INCLUDED</span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{d}</p>
-                <div className="mt-3.5 text-[13px] text-[#344054]">{f}</div>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            Company and product names are trademarks of their respective owners and are used to describe compatibility goals only; no partnership or certification is implied. Using something else?{" "}
-            <Link href="/book-a-demo">Tell us on a demo</Link> — we prioritize the roadmap by customer demand.
-          </p>
         </div>
       </section>
 
-      <section className="pb-24">
+      <section className="border-y border-line bg-white py-24">
+        <div className="wrap flex flex-wrap gap-12">
+          <div className="flex-[1_1_380px]">
+            <div className="eyebrow text-cta">Your field-service software</div>
+            <h2 className="mt-3.5 text-[clamp(28px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.03em]">Keep the software you dispatch from.</h2>
+            <p className="mt-3.5 leading-relaxed text-muted">
+              Jobline connects to other tools through Zapier or webhooks. What syncs, such as new customers, jobs or notes, depends on what your platform allows. We map it with you on the demo and confirm it before you sign.
+            </p>
+          </div>
+          <div className="flex-[1.3_1_480px]">
+            <div className="flex flex-wrap gap-2">
+              {PLATFORMS.map((n) => (
+                <span key={n} className="rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm font-semibold">
+                  {n}
+                </span>
+              ))}
+              <span className="rounded-lg border border-dashed border-[#CFD7E3] px-3.5 py-2.5 text-sm text-muted">and others with Zapier or an API</span>
+            </div>
+            <p className="mt-5 text-[13px] leading-relaxed text-muted">
+              Company and product names are trademarks of their respective owners and are used only to describe compatibility. No partnership or certification is implied.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
         <div className="wrap flex flex-wrap gap-10">
           <div className="flex-[1_1_320px]">
-            <div className="eyebrow text-cta">The writeback</div>
+            <div className="eyebrow text-cta">After every call</div>
             <h2 className="mt-3.5 text-[clamp(28px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.03em]">Exactly where each call detail lands.</h2>
-            <p className="mt-3.5 leading-relaxed text-muted">Every call ends as a structured job record, not a voicemail transcript. Field names vary by platform; this is the intended mapping.</p>
-            <div className="card mt-6 p-5">
-              <div className="font-bold">What if my software is down?</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                The design goal is that no booking is lost: the AI still confirms with the caller, the job is queued and retried, and your team gets the full details by text and email right away.
-              </p>
-            </div>
+            <p className="mt-3.5 leading-relaxed text-muted">Every call ends as a contact your office can act on, not a voicemail to decode.</p>
           </div>
           <div className="min-w-0 flex-[1.6_1_560px] overflow-x-auto rounded-xl border border-line bg-white">
             <table className="cmp min-w-[520px]">
@@ -117,7 +109,7 @@ export default function Integrations() {
                     Captured on the call
                   </th>
                   <th scope="col" className="w-[62%] !text-left">
-                    Written to your system
+                    Saved in Jobline
                   </th>
                 </tr>
               </thead>
@@ -134,27 +126,9 @@ export default function Integrations() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white py-24">
-        <div className="wrap flex flex-wrap gap-12">
-          <div className="flex-[1_1_380px]">
-            <div className="eyebrow text-cta">No integration yet?</div>
-            <h2 className="mt-3.5 text-[clamp(28px,3vw,38px)] leading-[1.12] font-extrabold tracking-[-0.03em]">You still get booked jobs on day one.</h2>
-            <p className="mt-3.5 leading-relaxed text-muted">Until a direct connection is live for your platform, Jobline delivers every booking in a format your office can act on in seconds.</p>
-          </div>
-          <div className="grid flex-[1.3_1_480px] gap-3 sm:grid-cols-2">
-            {FALLBACKS.map(([t, d]) => (
-              <div key={t} className="rounded-xl border border-line p-[22px]">
-                <div className="font-bold">{t}</div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <CtaBand
-        title="Check compatibility with your setup."
-        sub="Tell us your platform and we'll show exactly how bookings will reach your team."
+        title="See how bookings will reach your team."
+        sub="Tell us what you run today, and we'll show you the setup on your demo."
         secondary={{ href: "/how-it-works", label: "SEE HOW IT WORKS" }}
       />
     </>
