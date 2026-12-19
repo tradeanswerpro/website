@@ -6,7 +6,7 @@ Live design canvas: https://claude.ai/artifact/Q2gn44HL5Ku4PC6NcGKUJT
 
 ## What is in this repo
 
-`design/` holds the source of a working, clickable design built in Claude's Design canvas. It is **not yet a deployable Next.js app**.
+This repo holds the source of a working, clickable design built in Claude's Design canvas. It is **not yet a deployable Next.js app**.
 
 - Each `*.dc.html` file is one page or one shared component, in the canvas's Design Component format (HTML markup + a small `class Component extends DCLogic` script).
 - They load `./support.js`, the canvas runtime, which is not in this repo. They render inside the canvas, or via **Share › Export › HTML** from the canvas.
