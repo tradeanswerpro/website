@@ -1,14 +1,22 @@
 {
   "name": "website",
   "compatibility_date": "2026-12-19",
-  // Next.js static export (site/next.config.mjs: output "export") writes the
-  // built site, including index.html and 404.html, to site/out.
+  // The Worker handles /api/* (lead capture) and hands everything else to the
+  // static Next.js export in site/out (index.html, 404.html, _headers).
+  "main": "worker/index.ts",
+  "observability": { "enabled": true },
   "build": {
     "command": "npm ci && npm run build",
     "cwd": "site"
   },
   "assets": {
     "directory": "./site/out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
+  // Secrets (set with `npx wrangler secret put NAME`, never committed):
+  //   LEAD_WEBHOOK_URL (required for forms), LEAD_WEBHOOK_SECRET (optional)
+  // Optional global rate limit:
+  // "ratelimits": [{ "name": "LEAD_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }]
 }

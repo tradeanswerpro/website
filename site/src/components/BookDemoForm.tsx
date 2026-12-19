@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { EMAIL_RE, submitLead } from "@/lib/lead";
+import { SITE } from "@/lib/site";
 
 type F = { name: string; biz: string; trade: string; phone: string; email: string; vol: string; job: string; plat: string; prob: string; chal: string };
 type Errs = Partial<Record<keyof F, string>>;
@@ -17,7 +19,6 @@ const SCENS: Record<string, string[]> = {
   Landscaping: ["Maintenance quote", "Storm cleanup", "Design-build estimate"],
   Restoration: ["Basement flood", "Sewage backup", "Mold discovery"],
 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TIMES = ["9:00 AM", "10:30 AM", "1:00 PM", "3:30 PM"];
 
 function Field({ id, label, error, children }: { id: string; label: React.ReactNode; error?: string; children: React.ReactNode }) {
@@ -43,6 +44,10 @@ export function BookDemoForm() {
   const [scen, setScen] = useState<string | null>(null);
   const [days, setDays] = useState<Date[]>([]);
   const focusRef = useRef<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [sendErr, setSendErr] = useState("");
+  const [hp, setHp] = useState("");
+  const [slotState, setSlotState] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   useEffect(() => {
     const out: Date[] = [];
@@ -86,14 +91,38 @@ export function BookDemoForm() {
     setE({});
     setStep(2);
   };
-  const submit = (ev: React.FormEvent) => {
+  const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const r: Errs = {};
     if (!f.vol) r.vol = "Choose a range — “Not sure” is fine.";
     if (!f.job) r.job = "Choose a range — a rough guess is fine.";
     if (Object.keys(r).length) return fail(r);
     setE({});
+    setSendErr("");
+    setBusy(true);
+    const res = await submitLead({
+      kind: "demo",
+      name: f.name,
+      business: f.biz,
+      trade: f.trade,
+      phone: f.phone,
+      email: f.email,
+      volume: f.vol,
+      jobValue: f.job,
+      platform: f.plat,
+      challenge: f.prob,
+      notes: f.chal,
+      website: hp,
+    });
+    setBusy(false);
+    if (!res.ok) return setSendErr(res.message);
     setStep(3);
+  };
+  const pickSlot = async (s: string) => {
+    setSlot(s);
+    setSlotState("saving");
+    const res = await submitLead({ kind: "demo_slot", slot: s, name: f.name, phone: f.phone, email: f.email, website: hp });
+    setSlotState(res.ok ? "saved" : "error");
   };
 
   const fmtDay = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
@@ -146,7 +175,11 @@ export function BookDemoForm() {
       )}
 
       {step === 2 && (
-        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+        <form onSubmit={submit} noValidate className="flex flex-col gap-4" aria-busy={busy}>
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor="bd-website">Website</label>
+            <input id="bd-website" tabIndex={-1} autoComplete="off" value={hp} onChange={(ev) => setHp(ev.target.value)} />
+          </div>
           <h2 className="text-[22px] font-extrabold tracking-[-0.02em]">Help us prepare, {first || "there"}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="bd-vol" label="Monthly inbound calls" error={e.vol}>
@@ -203,9 +236,16 @@ export function BookDemoForm() {
             <button type="button" onClick={() => setStep(1)} className="min-h-[52px] rounded-lg border border-[#CFD7E3] bg-white px-5 text-sm font-semibold">
               ← Back
             </button>
-            <button type="submit" className="min-h-[52px] flex-1 rounded-lg bg-cta text-sm font-bold tracking-[0.05em] text-white hover:bg-cta-hover">
-              REQUEST MY DEMO
+            <button type="submit" disabled={busy} className="min-h-[52px] flex-1 rounded-lg bg-cta text-sm font-bold tracking-[0.05em] text-white hover:bg-cta-hover disabled:cursor-wait disabled:opacity-70">
+              {busy ? "SENDING…" : "REQUEST MY DEMO"}
             </button>
+          </div>
+          <div role="alert" className="text-sm text-[#B42318]">
+            {sendErr && (
+              <>
+                {sendErr} Please try again, or call <a href={`tel:${SITE.salesTel}`}>{SITE.salesPhone}</a>.
+              </>
+            )}
           </div>
         </form>
       )}
@@ -241,7 +281,7 @@ export function BookDemoForm() {
                   <button
                     key={t}
                     type="button"
-                    onClick={() => days[day] && setSlot(`${fmtDay(days[day])} · ${t} CT`)}
+                    onClick={() => days[day] && pickSlot(`${fmtDay(days[day])} · ${t} CT`)}
                     className="min-h-12 rounded-lg border border-[#B8CCF5] bg-white text-[15px] font-semibold text-[#1E4FB8]"
                   >
                     {t}
@@ -256,6 +296,15 @@ export function BookDemoForm() {
                 <div className="mt-1.5 text-xl font-extrabold">{slot}</div>
                 <div className="mt-1 text-[13px] text-muted">
                   A specialist will confirm by text to {f.phone} and email to {f.email}.
+                </div>
+                <div role="status" className="mt-2 text-[13px] font-semibold">
+                  {slotState === "saving" && <span className="text-muted">Sending your requested time…</span>}
+                  {slotState === "saved" && <span className="text-[#067647]">✓ Requested time sent.</span>}
+                  {slotState === "error" && (
+                    <span className="text-[#B42318]">
+                      We couldn&apos;t send this time. Call <a href={`tel:${SITE.salesTel}`}>{SITE.salesPhone}</a> and we&apos;ll book it for you.
+                    </span>
+                  )}
                 </div>
               </div>
               <button type="button" onClick={() => setSlot(null)} className="min-h-11 self-start rounded-lg border border-[#CFD7E3] bg-white px-3.5 text-sm font-semibold">

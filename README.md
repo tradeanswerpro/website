@@ -7,7 +7,8 @@ Marketing website for a missed-revenue recovery and AI appointment-booking servi
 | Path | What it is |
 | --- | --- |
 | `site/` | The production website: Next.js (App Router) + React + TypeScript + Tailwind CSS 4, exported as static HTML. |
-| `wrangler.jsonc` | Cloudflare Workers config. Builds `site/` and publishes `site/out` as static assets. |
+| `worker/` | Cloudflare Worker: `POST /api/lead` (validated, rate-limited lead capture forwarded to a webhook) and `GET /api/health`; everything else is served from `site/out`. |
+| `wrangler.jsonc` | Cloudflare Workers config. Builds `site/`, serves `site/out`, runs the Worker for `/api/*`. |
 | `*.dc.html`, `canvas.json` | The original design, from Claude's Design canvas ([live canvas](https://claude.ai/artifact/Q2gn44HL5Ku4PC6NcGKUJT)). Reference only — these render only inside the canvas. |
 
 ## Develop
@@ -18,7 +19,10 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # static export to site/out
 npm run lint       # type-check
+npm test           # Worker/API unit tests (Node 22+)
 ```
+
+Full stack locally (site + API): build, put `LEAD_WEBHOOK_URL=...` in a git-ignored `.dev.vars` at the repo root, then `npx wrangler dev` from the repo root. Under `next dev` alone the forms show their "couldn't send" fallback because `/api/lead` doesn't exist there.
 
 ## Deploy (Cloudflare Workers)
 
@@ -26,7 +30,17 @@ npm run lint       # type-check
 npx wrangler deploy
 ```
 
-`wrangler.jsonc` runs `npm ci && npm run build` in `site/`, then uploads `site/out` (which contains `index.html` and `404.html`). Set `NEXT_PUBLIC_SITE_URL` to the production domain at build time so canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` point at the right host.
+`wrangler.jsonc` runs `npm ci && npm run build` in `site/`, then deploys the Worker and uploads `site/out`. Before the first deploy:
+
+```bash
+npx wrangler secret put LEAD_WEBHOOK_URL      # where leads are POSTed as JSON (Zapier/Make/n8n/CRM webhook)
+```
+
+```bash
+npx wrangler secret put LEAD_WEBHOOK_SECRET   # optional; sent as Authorization: Bearer
+```
+
+Without `LEAD_WEBHOOK_URL` the API returns 503 and the forms tell visitors to call instead, so no lead is silently lost. Security headers (CSP, HSTS, etc.) and long-term caching for `/_next/static` come from `site/public/_headers`. Set `NEXT_PUBLIC_SITE_URL` to the production domain at build time so canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt` point at the right host.
 
 ## Routes
 
@@ -46,7 +60,7 @@ npx wrangler deploy
 - **Site URL:** set `NEXT_PUBLIC_SITE_URL` (defaults to `https://example.com`).
 - **Phone numbers:** (512) 555-0142 (demo line) and (512) 555-0148 (sales) are reserved fictional numbers — `lib/site.ts`.
 - **Demo:** the call demo is a labelled simulation until a telephony/voice provider is connected.
-- **Forms:** Book a Demo, the calculator's estimate form and Login validate in the browser only. Connect them to a CRM / email / auth provider (a Cloudflare Worker route or a form service), and add the follow-up sequence.
+- **Forms:** Book a Demo (details + requested time) and the calculator's estimate form post to `/api/lead`; set `LEAD_WEBHOOK_URL` and add the follow-up sequence on the receiving side. Login still has no auth provider (it says so on submit).
 - **Calendar:** the demo slot picker is a placeholder. Connect Calendly, Google Calendar or HubSpot Meetings.
 - **Integrations:** all are labelled "Planned". Update status only once each is built and verified.
 - **Case studies and dashboard:** all figures are sample/demo data. Replace with approved customer evidence.

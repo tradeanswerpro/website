@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
+import { EMAIL_RE, submitLead } from "@/lib/lead";
 import type { TradeKey } from "@/lib/site";
 
 type Trade = TradeKey | "other";
@@ -35,7 +36,6 @@ const clamp = (v: string, lo: number, hi: number) => {
   const n = parseFloat(v);
   return Number.isNaN(n) ? lo : Math.min(hi, Math.max(lo, n));
 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function RoiCalculator({ trade: initial = "hvac" }: { trade?: Trade }) {
   const id = useId();
@@ -49,6 +49,8 @@ export function RoiCalculator({ trade: initial = "hvac" }: { trade?: Trade }) {
   const [ph, setPh] = useState("");
   const [err, setErr] = useState<{ em?: boolean; ph?: boolean; msg?: string }>({});
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [hp, setHp] = useState("");
 
   const m = missed ?? d[0];
   const j = job ?? d[1];
@@ -65,11 +67,24 @@ export function RoiCalculator({ trade: initial = "hvac" }: { trade?: Trade }) {
     setRec(50);
   };
 
-  const send = (e: React.FormEvent) => {
+  const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const okE = EMAIL_RE.test(em.trim());
     const okP = ph.replace(/\D/g, "").length >= 10;
-    if (okE && okP) return setSent(true);
+    if (okE && okP) {
+      setBusy(true);
+      const res = await submitLead({
+        kind: "estimate",
+        email: em,
+        phone: ph,
+        trade,
+        website: hp,
+        estimate: { missedPerWeek: m, jobValue: j, conversion: c, recoveryRate: rec, monthlyLoss: Math.round(loss), monthlyRecovered: Math.round(recM) },
+      });
+      setBusy(false);
+      if (res.ok) return setSent(true);
+      return setErr({ msg: `${res.message} Please try again.` });
+    }
     setErr({
       em: !okE,
       ph: !okP,
@@ -248,8 +263,12 @@ export function RoiCalculator({ trade: initial = "hvac" }: { trade?: Trade }) {
                   }}
                   className={`min-h-11 min-w-0 flex-[1_1_130px] rounded-lg border bg-ink-2 px-3 text-sm text-white placeholder:text-[#8693A8] ${err.ph ? "border-red-400" : "border-white/15"}`}
                 />
-                <button type="submit" className="min-h-11 flex-[1_1_100%] rounded-lg border border-white/25 text-xs font-bold tracking-[0.06em] text-white">
-                  GET MY RECOVERY ESTIMATE
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor={`${id}-web`}>Website</label>
+                  <input id={`${id}-web`} tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+                </div>
+                <button type="submit" disabled={busy} className="min-h-11 flex-[1_1_100%] rounded-lg border border-white/25 text-xs font-bold tracking-[0.06em] text-white disabled:cursor-wait disabled:opacity-70">
+                  {busy ? "SENDING…" : "GET MY RECOVERY ESTIMATE"}
                 </button>
               </div>
               <div role="alert" className="mt-1.5 text-xs text-red-300">
@@ -258,10 +277,9 @@ export function RoiCalculator({ trade: initial = "hvac" }: { trade?: Trade }) {
             </form>
           ) : (
             <div role="status" className="rounded-[10px] border border-ok/35 bg-ok/10 p-3.5 text-[13px] leading-normal text-[#D0D7E2]">
-              <strong className="text-ok">✓ Estimate ready for {em}</strong>
+              <strong className="text-ok">✓ Got it. We&apos;ll send your estimate to {em}</strong>
               <br />
-              {money(loss)}/mo at risk · {money(recM)}/mo recoverable at {rec}%.{" "}
-              <span className="text-warn">Email delivery isn&apos;t connected yet — wire this form to your email service to send it automatically.</span>
+              {money(loss)}/mo at risk · {money(recM)}/mo recoverable at {rec}%.
             </div>
           )}
           <Link href="/book-a-demo" className="btn-primary min-h-[52px]">
