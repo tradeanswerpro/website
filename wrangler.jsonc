@@ -1,0 +1,14 @@
+{
+  "name": "website",
+  "compatibility_date": "2026-12-19",
+  // Next.js static export (site/next.config.mjs: output "export") writes the
+  // built site, including index.html and 404.html, to site/out.
+  "build": {
+    "command": "npm ci && npm run build",
+    "cwd": "site"
+  },
+  "assets": {
+    "directory": "./site/out",
+    "not_found_handling": "404-page"
+  }
+}

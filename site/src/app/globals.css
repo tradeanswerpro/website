@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #080d18;
+  --color-ink-2: #0e1626;
+  --color-panel: #0b1220;
+  --color-edge: #1c2740;
+  --color-paper: #f7f9fc;
+  --color-line: #e5eaf1;
+  --color-accent: #3978f6;
+  --color-accent-2: #70a5ff;
+  --color-cta: #2b66e0;
+  --color-cta-hover: #1e54c4;
+  --color-text: #111827;
+  --color-muted: #5b6678;
+  --color-mist: #a9b4c6;
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+
+  --animate-rise: rise 0.5s ease both;
+  --animate-blink: blink 1.6s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-text antialiased;
+  }
+  a {
+    @apply text-cta hover:text-cta-hover;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 2px;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+}
+@utility eyebrow {
+  @apply font-mono text-xs font-semibold tracking-[0.12em] uppercase;
+}
+@utility h1 {
+  @apply text-[clamp(38px,4.6vw,58px)] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance;
+}
+@utility h2 {
+  @apply text-[clamp(30px,3.6vw,46px)] leading-[1.1] font-extrabold tracking-[-0.03em] text-balance;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-[22px] text-[13px] font-bold tracking-[0.06em] no-underline transition hover:-translate-y-px;
+}
+@utility btn-primary {
+  @apply btn bg-cta text-white hover:bg-cta-hover hover:text-white;
+}
+@utility btn-ghost {
+  @apply btn border border-white/25 text-white hover:border-accent-2 hover:text-white;
+}
+@utility btn-light {
+  @apply btn border border-[#cfd7e3] bg-white text-text hover:border-cta hover:text-text;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility lift {
+  @apply transition hover:-translate-y-[3px] hover:border-[#9dbbf5] hover:shadow-[0_14px_32px_-18px_rgba(17,24,39,0.35)];
+}
+@utility field {
+  @apply min-h-12 w-full rounded-lg border bg-white px-3.5 text-[15px] text-text;
+}
+
+@layer components {
+  .cmp {
+    @apply w-full border-separate border-spacing-0 overflow-clip text-sm;
+  }
+  .cmp th,
+  .cmp td {
+    @apply border-b border-[#eef1f6] px-[18px] py-3.5 text-center align-middle;
+  }
+  .cmp thead th {
+    @apply border-line bg-[#fbfcfe] text-[15px] font-bold;
+  }
+  .cmp tbody th {
+    @apply text-left font-medium text-[#344054];
+  }
+  .cmp tbody tr:last-child th,
+  .cmp tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
